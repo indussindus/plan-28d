@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8f7f4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235e2837'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23f8f7f4' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='27' font-weight='600' fill='%23f8f7f4'%3E28%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<title>План питания Жанны · Тренер Эля</title>
+<style>:root{
+  --atelier-paper:#f8f7f4;
+  --ledger-white:#ffffff;
+  --stone-wash:#f0eee8;
+  --obsidian:#18181b;
+  --graphite:#5b5a55;
+  --hairline:#e2dfd7;
+  --plum:#5e2837;
+  --plum-deep:#441b27;
+  --plum-tint:#f4ecef;
+  --danger:#9b2c2c;
+  --font-sans:"Golos Text","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-mono:"JetBrains Mono","Cascadia Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--atelier-paper);
+  color:var(--obsidian);
+  font:16px/1.6 var(--font-sans);
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+button,a,input,select{font:inherit}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:2px solid var(--plum);
+  outline-offset:3px;
+}
+
+/* Editorial Masthead — calm ivory paper + hairline, zero SaaS banner gradient */
+.masthead{
+  border-bottom:1px solid var(--hairline);
+  padding:28px 24px 24px;
+}
+.masthead-inner,main{max-width:880px;margin:auto}
+.masthead-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.byline{
+  font-size:13px;
+  font-weight:500;
+  color:var(--graphite);
+  letter-spacing:.01em;
+}
+.byline strong{
+  color:var(--plum);
+  font-weight:600;
+}
+.ghost-btn{
+  background:transparent;
+  color:var(--obsidian);
+  border:1px solid var(--hairline);
+  padding:7px 14px;
+  min-height:38px;
+  border-radius:4px;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.ghost-btn:hover{border-color:var(--obsidian);background:var(--ledger-white)}
+
+.masthead-grid{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:16px 32px;
+  align-items:end;
+}
+.masthead h1{
+  font-family:var(--font-display);
+  font-size:clamp(34px,5.2vw,52px);
+  font-weight:500;
+  line-height:1.02;
+  letter-spacing:-.01em;
+  margin:0 0 8px;
+  color:var(--obsidian);
+}
+.masthead-note{
+  margin:0;
+  max-width:52ch;
+  color:var(--graphite);
+  font-size:15px;
+}
+.baseline-box{
+  text-align:right;
+  padding-left:24px;
+  border-left:1px solid var(--hairline);
+}
+.baseline-num{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:20px;
+  font-weight:500;
+  color:var(--plum);
+  line-height:1.2;
+}
+.baseline-cap{
+  display:block;
+  font-size:12px;
+  color:var(--graphite);
+  margin-top:3px;
+}
+
+main{padding:0 24px 72px}
+h2{font-size:24px;line-height:1.2;margin:0 0 4px;font-weight:600;letter-spacing:-.015em}
+h3{font-size:18px;line-height:1.3;margin:0;font-weight:600}
+h4{font-size:13px;font-weight:600;color:var(--plum);margin:0 0 6px}
+p{margin:0 0 12px}
+.muted{color:var(--graphite);font-size:15px}
+
+/* Editorial Underline Navigation */
+nav.main-nav{
+  display:flex;
+  gap:28px;
+  border-bottom:1px solid var(--hairline);
+  margin-bottom:26px;
+}
+.nav-button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:transparent;
+  border:0;
+  border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+  padding:14px 2px;
+  min-height:46px;
+  color:var(--graphite);
+  font-size:15px;
+  font-weight:500;
+  cursor:pointer;
+  transition:color .15s,border-color .15s;
+}
+.nav-button svg{width:17px;height:17px;stroke-width:1.6;flex-shrink:0}
+.nav-button:hover{color:var(--obsidian)}
+.nav-button[aria-pressed=true]{
+  color:var(--plum);
+  border-bottom-color:var(--plum);
+  font-weight:600;
+}
+
+/* Week & Day Segmented Rules — fits width on mobile without horizontal overflow */
+.week-nav{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+  background:var(--stone-wash);
+  padding:4px;
+  border-radius:6px;
+  margin:14px 0 10px;
+}
+.week-btn{
+  background:transparent;
+  color:var(--graphite);
+  border:0;
+  border-radius:4px;
+  padding:8px 4px;
+  min-height:38px;
+  font-size:13.5px;
+  font-weight:500;
+  cursor:pointer;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.week-btn:hover{color:var(--obsidian)}
+.week-btn[aria-pressed=true]{
+  background:var(--ledger-white);
+  color:var(--plum);
+  font-weight:600;
+  box-shadow:0 1px 2px rgba(24,24,27,.07);
+}
+
+.day-nav{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:4px;
+  margin:0 0 22px;
+}
+.day-button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  background:transparent;
+  color:var(--graphite);
+  border:1px solid transparent;
+  border-radius:5px;
+  padding:8px 2px;
+  min-height:46px;
+  font-size:14px;
+  font-weight:500;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.day-button:hover{background:var(--stone-wash);color:var(--obsidian)}
+.day-button[aria-pressed=true]{
+  background:var(--ledger-white);
+  border-color:var(--obsidian);
+  color:var(--obsidian);
+  font-weight:600;
+}
+.day-dots{display:flex;gap:4px;height:5px;align-items:center}
+.dot{width:5px;height:5px;border-radius:50%;display:none}
+.day-button[data-done=true] .dot-done{display:block;background:var(--obsidian)}
+.day-button[data-train=true] .dot-train{display:block;background:var(--plum)}
+
+/* Day Section Header & Ledger Strip */
+.day{display:none}
+.day.selected{display:block}
+.day-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.day-head h2{
+  font-family:var(--font-display);
+  font-size:34px;
+  font-weight:500;
+  margin:0;
+}
+.day-actions{display:flex;gap:8px;flex-wrap:wrap}
+.day-toggle{
+  background:transparent;
+  border:1px solid var(--hairline);
+  border-radius:4px;
+  color:var(--graphite);
+  padding:6px 12px;
+  min-height:36px;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .15s;
+}
+.day-toggle:hover{border-color:var(--obsidian);color:var(--obsidian)}
+.day-toggle.done[aria-pressed=true]{
+  background:var(--obsidian);
+  border-color:var(--obsidian);
+  color:#ffffff;
+}
+.day-toggle.train[aria-pressed=true]{
+  background:var(--plum-tint);
+  border-color:var(--plum);
+  color:var(--plum);
+  font-weight:600;
+}
+
+/* Ledger Macro Strip (replaces 3 equal SaaS boxes) */
+.day-ledger{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 24px;
+  padding:14px 0;
+  border-top:1px solid var(--obsidian);
+  border-bottom:1px solid var(--hairline);
+  margin-bottom:14px;
+}
+.ledger-kcal{
+  font-family:var(--font-mono);
+  font-size:20px;
+  font-weight:500;
+  color:var(--plum);
+}
+.ledger-kcal small{font-family:var(--font-sans);font-size:13px;color:var(--graphite);font-weight:400;margin-left:5px}
+.ledger-metrics{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 22px;
+  font-size:14px;
+  color:var(--graphite);
+}
+.ledger-metrics strong{
+  font-family:var(--font-mono);
+  font-size:14px;
+  font-weight:500;
+  color:var(--obsidian);
+  margin-left:4px;
+}
+
+.coach-aside{
+  border-left:2px solid var(--plum);
+  padding:4px 0 4px 14px;
+  margin:0 0 18px;
+  font-size:14px;
+  color:var(--graphite);
+}
+.coach-aside strong{color:var(--plum);font-weight:600}
+
+/* Editorial Dish List — hairline separated rules, quiet clean expand */
+.meals-ledger{
+  border-top:1px solid var(--hairline);
+}
+.meal{
+  border-bottom:1px solid var(--hairline);
+  break-inside:avoid;
+}
+.meal summary{
+  list-style:none;
+  cursor:pointer;
+  padding:18px 34px 18px 0;
+  position:relative;
+  transition:background .15s;
+}
+.meal summary::-webkit-details-marker{display:none}
+.meal summary:hover .meal-title{color:var(--plum)}
+.meal summary::before,.meal summary::after{
+  content:'';
+  position:absolute;
+  right:6px;
+  top:27px;
+  width:13px;
+  height:1.5px;
+  background:var(--graphite);
+  transition:transform .2s,opacity .2s;
+}
+.meal summary::after{transform:rotate(90deg)}
+.meal[open] summary::after{transform:rotate(0deg);opacity:0}
+.meal[open] summary::before{background:var(--plum)}
+
+.meal-row-top{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin-bottom:4px;
+}
+.meal-slot{
+  font-size:12px;
+  font-weight:600;
+  color:var(--plum);
+  min-width:68px;
+}
+.meal-kcal-inline{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--graphite);
+}
+.meal-title{
+  font-size:19px;
+  font-weight:600;
+  color:var(--obsidian);
+  line-height:1.3;
+  margin:0 0 4px;
+  transition:color .15s;
+}
+.meal-macros-line{
+  font-size:13px;
+  color:var(--graphite);
+}
+
+.recipe{
+  padding:4px 0 22px 82px;
+}
+.ing-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--hairline);
+  margin-bottom:4px;
+}
+.ing-bar strong{font-size:14px;font-weight:600}
+.servings{display:inline-flex;gap:14px}
+.servings button{
+  background:transparent;
+  border:0;
+  border-bottom:1.5px solid transparent;
+  padding:2px 0;
+  min-height:32px;
+  font-size:13px;
+  color:var(--graphite);
+  cursor:pointer;
+}
+.servings button[aria-pressed=true]{
+  color:var(--plum);
+  border-bottom-color:var(--plum);
+  font-weight:600;
+}
+
+.ingredient-list{list-style:none;padding:0;margin:0 0 6px}
+.ingredient-list li{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px dotted var(--hairline);
+  padding:8px 0;
+}
+.ingredient-list li:last-child{border-bottom:0}
+.ing-main{min-width:0;flex:1}
+.ing-name-swapped{color:var(--plum);font-weight:500}
+.swap-select-wrap{display:block;margin-top:2px}
+.swap-select{
+  appearance:none;
+  -webkit-appearance:none;
+  background:transparent;
+  border:0;
+  border-bottom:1px dashed rgba(94,40,55,.45);
+  padding:1px 14px 1px 0;
+  font-size:12px;
+  color:var(--plum);
+  cursor:pointer;
+  max-width:100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235e2837' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 2px center;
+}
+.swap-select:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.ing-weight{
+  font-family:var(--font-mono);
+  font-size:14px;
+  color:var(--obsidian);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.ing-pcs{color:var(--graphite);font-size:13px;font-family:var(--font-sans)}
+.recipe-note{font-size:12px;color:var(--graphite);margin:4px 0 14px}
+
+.shop-swaps-guide{
+  border-top:1px solid var(--hairline);
+  border-bottom:1px solid var(--hairline);
+  padding:12px 0;
+  margin:14px 0;
+  max-width:65ch;
+}
+.shop-swaps-guide summary{
+  list-style:none;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:600;
+  color:var(--plum);
+  position:relative;
+  padding-right:24px;
+}
+.shop-swaps-guide summary::-webkit-details-marker{display:none}
+.shop-swaps-guide summary::after{
+  content:'▾';
+  position:absolute;
+  right:2px;
+  top:0;
+  transition:transform .15s;
+}
+.shop-swaps-guide[open] summary::after{transform:rotate(180deg)}
+.shop-swaps-list{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--graphite)}
+.shop-swaps-list li{margin:5px 0}
+.shop-swaps-list strong{color:var(--obsidian);font-weight:600}
+.menu-head-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.wake-btn{
+  background:transparent;
+  border:1px solid var(--hairline);
+  border-radius:4px;
+  color:var(--graphite);
+  padding:5px 11px;
+  min-height:34px;
+  font-size:13px;
+  cursor:pointer;
+}
+.wake-btn[aria-pressed=true]{
+  background:var(--plum-tint);
+  border-color:var(--plum);
+  color:var(--plum);
+  font-weight:600;
+}
+.calc-res-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+}
+.shop-cat-done{
+  font-weight:400;
+  color:var(--plum);
+  margin-left:8px;
+}
+.swap-cook-hint{
+  font-size:13px;
+  color:var(--plum);
+  margin:-4px 0 12px;
+  max-width:62ch;
+}
+.scroll-top-btn{
+  position:fixed;
+  right:16px;
+  bottom:72px;
+  z-index:15;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--ledger-white);
+  border:1px solid var(--hairline);
+  color:var(--obsidian);
+  box-shadow:0 2px 10px rgba(24,24,27,.1);
+  cursor:pointer;
+  font-size:16px;
+  line-height:1;
+}
+.scroll-top-btn:hover{border-color:var(--plum);color:var(--plum)}
+@media(min-width:721px){.scroll-top-btn{bottom:24px;right:24px}}
+
+.how-prose{
+  font-size:15px;
+  line-height:1.65;
+  max-width:62ch;
+  margin:0 0 12px;
+}
+.how-prose strong{color:var(--obsidian);font-weight:600}
+
+.substitutions{
+  border-left:2px solid var(--hairline);
+  padding:2px 0 2px 14px;
+  margin:14px 0 0;
+  font-size:13.5px;
+  color:var(--graphite);
+  max-width:62ch;
+}
+.substitutions strong{display:block;color:var(--obsidian);margin-bottom:4px;font-weight:600}
+.substitutions p{margin:4px 0}
+.substitutions p:last-child{margin-bottom:0}
+
+/* Editorial Notes & Coach Signature */
+.editorial-note{
+  border-top:1px solid var(--hairline);
+  border-bottom:1px solid var(--hairline);
+  padding:16px 0;
+  margin:18px 0;
+  max-width:65ch;
+}
+.editorial-note strong{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--obsidian)}
+.editorial-note p:last-child{margin:0}
+
+.coach-signature{
+  background:var(--ledger-white);
+  border:1px solid var(--hairline);
+  border-left:3px solid var(--plum);
+  padding:18px 20px;
+  margin:22px 0;
+  max-width:65ch;
+}
+.coach-sign-name{
+  font-family:var(--font-display);
+  font-size:24px;
+  font-style:italic;
+  font-weight:600;
+  color:var(--plum);
+  margin:0 0 6px;
+}
+.coach-signature p:last-child{margin:0;font-size:14px;color:var(--graphite)}
+
+/* Shopping Ledger */
+.shop-status-bar{
+  padding:12px 0 14px;
+  border-top:1px solid var(--obsidian);
+  border-bottom:1px solid var(--hairline);
+  margin:14px 0;
+}
+.shop-status-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:8px;
+  font-size:14px;
+}
+.shop-status-top strong{font-family:var(--font-mono);font-weight:500;color:var(--plum)}
+.shop-rule-track{height:2px;background:var(--hairline);overflow:hidden}
+.shop-rule-fill{height:100%;background:var(--plum);width:0%;transition:width .2s}
+
+.shop-toolbar{
+  display:flex;
+  gap:8px 14px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  margin:12px 0 18px;
+}
+.shop-filters{
+  display:inline-flex;
+  border:1px solid var(--hairline);
+  border-radius:4px;
+  background:var(--ledger-white);
+  overflow:hidden;
+}
+.shop-filters button{
+  background:transparent;
+  border:0;
+  border-right:1px solid var(--hairline);
+  padding:7px 12px;
+  min-height:38px;
+  font-size:13px;
+  color:var(--graphite);
+  cursor:pointer;
+}
+.shop-filters button:last-child{border-right:0}
+.shop-filters button[aria-pressed=true]{background:var(--obsidian);color:#ffffff;font-weight:500}
+.shop-utility{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.text-btn{
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--hairline);
+  padding:4px 0;
+  min-height:34px;
+  font-size:13px;
+  color:var(--graphite);
+  cursor:pointer;
+}
+.text-btn:hover,.text-btn[aria-pressed=true]{color:var(--plum);border-bottom-color:var(--plum);font-weight:500}
+.text-btn.danger:hover{color:var(--danger);border-bottom-color:var(--danger)}
+
+.buy-title{
+  font-family:var(--font-display);
+  font-size:25px;
+  font-weight:600;
+  margin:26px 0 8px;
+  color:var(--obsidian);
+}
+.shop-group{margin:16px 0 22px}
+.shop-group h4{padding-bottom:6px;border-bottom:1px solid var(--obsidian);color:var(--obsidian)}
+.list{list-style:none;margin:0;padding:0}
+.list li{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  border-bottom:1px solid var(--hairline);
+  padding:11px 0;
+  break-inside:avoid;
+}
+.list label{display:flex;align-items:flex-start;gap:11px;cursor:pointer;flex:1;min-width:0}
+.list input{width:17px;height:17px;margin:4px 0;accent-color:var(--plum);flex-shrink:0}
+.list strong{font-weight:500}
+.list label:has(input:checked) strong{text-decoration:line-through;color:#96948c}
+.list label:has(input:checked) .detail,
+.list label:has(input:checked) .freeze-note{opacity:.5}
+.detail{display:block;font-size:13px;color:var(--graphite);margin-top:2px}
+.freeze-note{display:inline-block;margin-top:4px;font-size:12px;font-weight:500;color:var(--plum)}
+.shop-controls{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.edostavka-link{
+  font-size:13px;
+  font-weight:500;
+  color:var(--plum);
+  text-decoration:none;
+  border-bottom:1px solid rgba(94,40,55,.3);
+  padding:4px 0;
+  white-space:nowrap;
+}
+.edostavka-link:hover{border-bottom-color:var(--plum)}
+.shop-action{
+  background:transparent;
+  border:1px solid var(--hairline);
+  border-radius:4px;
+  color:var(--obsidian);
+  padding:5px 10px;
+  min-height:34px;
+  font-size:12.5px;
+  cursor:pointer;
+}
+.shop-action:hover{border-color:var(--obsidian)}
+
+/* Calculator */
+.calc-layout{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:28px;
+  align-items:start;
+  margin-top:18px;
+}
+.calc-form,.calc-result{
+  background:var(--ledger-white);
+  border:1px solid var(--hairline);
+  padding:20px;
+}
+.calc-form label,.calc-result label{display:block;font-size:13px;font-weight:500;color:var(--graphite);margin:12px 0 5px}
+.calc-form select,.calc-form input,.calc-result input{
+  width:100%;
+  min-height:42px;
+  padding:8px 10px;
+  border:1px solid var(--hairline);
+  border-radius:4px;
+  background:var(--atelier-paper);
+  color:var(--obsidian);
+}
+.calc-form select:focus,.calc-form input:focus,.calc-result input:focus{border-color:var(--plum);background:#fff}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.presets button{
+  background:var(--stone-wash);
+  border:0;
+  border-radius:4px;
+  color:var(--obsidian);
+  padding:6px 11px;
+  min-height:34px;
+  font-size:13px;
+  cursor:pointer;
+}
+.presets button:hover{background:var(--hairline)}
+.primary-btn{
+  margin-top:16px;
+  padding:10px 18px;
+  min-height:42px;
+  border:1px solid var(--obsidian);
+  background:var(--obsidian);
+  color:#ffffff;
+  border-radius:4px;
+  font-size:14px;
+  font-weight:500;
+  cursor:pointer;
+}
+.primary-btn:hover{background:var(--plum);border-color:var(--plum)}
+.calc-item{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  border-bottom:1px dotted var(--hairline);
+  padding:9px 0;
+  font-size:14px;
+}
+.calc-result output{display:block;font-family:var(--font-mono);font-size:15px;font-weight:500;color:var(--plum);margin-top:12px}
+.calc-message{color:var(--danger);font-size:13px;margin:8px 0 0}
+.saved-note{font-size:13px;color:var(--graphite)}
+
+footer{
+  font-size:13px;
+  color:var(--graphite);
+  margin-top:42px;
+  padding-top:18px;
+  border-top:1px solid var(--hairline);
+}
+.print-only{display:none}
+.print-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Fridge 1-Page Cheat Sheet */
+.fridge-sheet{
+  background:var(--ledger-white);
+  border:1px solid var(--hairline);
+  border-top:3px solid var(--plum);
+  padding:20px 22px;
+  margin:22px 0 8px;
+}
+.fridge-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--hairline);
+  margin-bottom:14px;
+}
+.fridge-head h3{
+  font-family:var(--font-display);
+  font-size:26px;
+  font-weight:500;
+  margin:0;
+}
+.fridge-author{font-size:13px;color:var(--plum);font-weight:600}
+.fridge-cols{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px 26px;
+}
+.fridge-col h4{margin:0 0 8px;padding-bottom:4px;border-bottom:1px solid var(--obsidian);color:var(--obsidian)}
+.fridge-list{list-style:none;margin:0;padding:0;font-size:13.5px;color:var(--graphite)}
+.fridge-list li{padding:5px 0;border-bottom:1px dotted var(--hairline)}
+.fridge-list li:last-child{border-bottom:0}
+.fridge-list strong{color:var(--obsidian);font-weight:600}
+.fridge-foot{
+  margin-top:12px;
+  padding-top:8px;
+  border-top:1px solid var(--hairline);
+  font-size:12px;
+  color:var(--graphite);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Mobile */
+@media(max-width:720px){
+  .masthead{padding:18px 16px 16px}
+  .masthead-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .baseline-box{text-align:left;padding-left:0;border-left:0;padding-top:8px;border-top:1px solid var(--hairline);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+  .baseline-num{font-size:16px}
+  .ghost-btn.desktop-print{display:none}
+  main{padding:16px 16px calc(86px + env(safe-area-inset-bottom))}
+  .week-btn{font-size:13px;padding:9px 2px}
+  nav.main-nav{
+    position:fixed;
+    z-index:20;
+    bottom:0;left:0;right:0;
+    margin:0;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:0;
+    border-top:1px solid var(--hairline);
+    border-bottom:0;
+    padding:4px 4px calc(4px + env(safe-area-inset-bottom));
+    background:rgba(248,247,244,.96);
+    backdrop-filter:blur(10px);
+  }
+  .nav-button{
+    flex-direction:column;
+    justify-content:center;
+    gap:3px;
+    padding:7px 2px;
+    font-size:11px;
+    min-height:50px;
+    border-bottom:0;
+    border-top:2px solid transparent;
+    margin-bottom:0;
+  }
+  .nav-button[aria-pressed=true]{border-top-color:var(--plum);border-bottom-color:transparent}
+  .day-head h2{font-size:28px}
+  .recipe{padding:4px 0 18px 0}
+  .list li{flex-direction:column;gap:8px}
+  .shop-controls{padding-left:28px}
+  .calc-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+  .fridge-cols{grid-template-columns:minmax(0,1fr);gap:14px}
+  .fridge-sheet{padding:16px}
+}
+
+/* Print / A4 PDF */
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  body{background:#ffffff;padding:0 3mm;font-size:9pt;line-height:1.36;color:#000}
+  .masthead{padding:0 0 8px;border-bottom:1.5px solid #222}
+  .masthead-inner,main{max-width:100%}
+  .masthead-grid{grid-template-columns:1fr auto;gap:8px 14px}
+  .baseline-box{padding-left:12px;border-left-color:#999}
+  .baseline-num{color:#000;font-size:15pt}
+  .ghost-btn,nav,.week-nav,.day-nav,.wake-btn,.calc-res-head button,.swap-select-wrap,.swap-cook-hint,.scroll-top-btn,.shop-swaps-guide,.list input,.shop-controls,.shop-status-bar,.shop-toolbar,#copyStatus,#copyFallback,.menu-head-row,#menu>p,#calculator,.swap-note,.day-actions,.servings,.recipe-note{display:none!important}
+  main{padding:8px 0}
+  #intro{break-after:page}
+  .panel,.week-panel,.shopping-week,.shop-group,.day{display:block!important}
+  .week-panel>h2.print-only{display:none!important}
+  .print-only{display:block}
+  .day h2,.day-ledger{break-after:avoid}
+  .day-ledger{border-top:1px solid #333;border-bottom:1px solid #aaa;padding:6px 0;margin:4px 0 8px;gap:6px 14px}
+  .meal summary{padding:6px 0 4px}
+  .meal summary::before,.meal summary::after{display:none}
+  .recipe{padding:0 0 8px 0}
+  .ingredient-list{display:inline}
+  .ingredient-list li{display:inline;border:0;padding:0}
+  .ing-main{display:inline}
+  .ingredient-list li:not(:last-child)::after{content:', '}
+  .ing-weight::before{content:' '}
+  .shopping{break-before:page}
+  .list li{padding:4px 0}
+  .coach-signature,.editorial-note,.fridge-sheet,footer{break-inside:avoid}
+  footer{margin-top:14px;padding-top:10px}
+  .print-actions,.fridge-sheet .ghost-btn{display:none!important}
+  .detail{color:#444}
+  body.print-fridge{padding:0!important}
+  body.print-fridge .masthead,body.print-fridge #menu,body.print-fridge #shopping,body.print-fridge #calculator,body.print-fridge footer,body.print-fridge #intro>*:not(.fridge-sheet){display:none!important}
+  body.print-fridge #intro{display:block!important;break-after:auto!important;margin:0!important;padding:0!important}
+  body.print-fridge .fridge-sheet{display:block!important;margin:0!important;padding:10mm 11mm!important;border:1.5px solid #222!important;border-top:4px solid #5e2837!important;box-shadow:none!important}
+  body.print-fridge .fridge-head h3{font-size:20pt}
+  body.print-fridge .fridge-cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 20px!important}
+  body.print-fridge .fridge-list{font-size:9pt;line-height:1.38}
+}</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-top">
+      <div class="byline">Составила <strong>тренер Эля</strong> специально для Жанны</div>
+      <div class="header-actions">
+        <button class="ghost-btn desktop-print" type="button" onclick="printFridgeSheet()">Шпаргалка (1 лист)</button>
+        <button class="ghost-btn desktop-print" type="button" onclick="window.print()">Весь план / PDF</button>
+      </div>
+    </div>
+    <div class="masthead-grid">
+      <div>
+        <h1>План питания на 28 дней</h1>
+        <p class="masthead-note">Без свинины, бобовых и цитрусовых. Со сладким завтраком каждый день и списком покупок по неделям 😘</p>
+      </div>
+      <div class="baseline-box">
+        <span id="avgKcal" class="baseline-num"></span>
+        <span id="avgMacros" class="baseline-cap"></span>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <nav class="main-nav" aria-label="Разделы">
+    <button class="nav-button" data-panel="menu" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M4 14h16"/><path d="M4 9h16"/><path d="M4 4h10"/></svg>
+      <span>Меню</span>
+    </button>
+    <button class="nav-button" data-panel="shopping" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Покупки</span>
+    </button>
+    <button class="nav-button" data-panel="calculator" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M8 10h8"/><path d="M8 14h3"/><path d="M14 14h2"/><path d="M8 18h3"/><path d="M14 18h2"/></svg>
+      <span>Калькулятор</span>
+    </button>
+    <button class="nav-button" data-panel="intro" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Памятка</span>
+    </button>
+  </nav>
+
+  <section class="panel" id="menu">
+    <div class="menu-head-row">
+      <h2>Рацион по дням</h2>
+      <button type="button" class="wake-btn" id="wakeLockBtn" aria-pressed="false" hidden>Не гасить экран</button>
+    </div>
+    <p class="muted">Выберите неделю и день. Нажмите на блюдо, чтобы открыть продукты и рецепт.</p>
+    <div id="weekNav" class="week-nav" aria-label="Неделя"></div>
+    <div id="days"></div>
+  </section>
+
+  <section class="panel shopping" id="shopping" hidden>
+    <h2>Список покупок</h2>
+    <p class="muted">Сначала купите недостающее, затем сверьте продукты из запасов дома.</p>
+    <div class="editorial-note">
+      <strong>Перед заказом</strong>
+      <p>Список составлен с учётом того, что предыдущие покупки использованы по меню. Вес упаковок указан по карточкам Едоставки — перед заказом проверяйте фактическую фасовку и наличие для вашего адреса.</p>
+      <p>Птицу и рыбу, которые пригодятся позже, разделите на порции и заморозьте. Скумбрия продаётся целой: в меню указан вес мякоти без головы и костей.</p>
+    </div>
+    <details class="shop-swaps-guide">
+      <summary>Если нужного продукта нет в магазине — чем заменить</summary>
+      <ul class="shop-swaps-list">
+        <li><strong>Ягоды (1:1):</strong> черника, клубника или вишня взаимозаменяемы по весу в любых завтраках и перекусах.</li>
+        <li><strong>Крупы и паста (1:1 сухими):</strong> гречка, бурый рис, перловка или макароны из твёрдой пшеницы.</li>
+        <li><strong>Мясо и птица (1:1):</strong> филе курицы, филе индейки или нежирная говядина.</li>
+        <li><strong>Рыба:</strong> филе минтая 150 г можно заменить на ~100 г филе курицы или индейки (при замене скумбрии учитывайте меньшую жирность).</li>
+        <li><strong>Фрукты:</strong> яблоко ↔ груша (1:1); вместо 100 г банана подойдёт ~160 г яблока или груши.</li>
+        <li><strong>Овощи:</strong> брокколи ↔ цветная капуста ↔ белокочанная капуста ↔ тыква ↔ морковь ↔ свёкла (для готовки); огурец ↔ томат (в свежем виде).</li>
+        <li><strong>Кисломолочное (1:1):</strong> кефир 2,5% ↔ натуральный греческий йогурт 2%.</li>
+      </ul>
+    </details>
+    <div id="shopWeekNav" class="week-nav" aria-label="Неделя покупок"></div>
+    <div class="shop-status-bar">
+      <div class="shop-status-top">
+        <span id="shopProgressText">Отмечено 0 из 0</span>
+        <strong id="shopProgressPct">0%</strong>
+      </div>
+      <div class="shop-rule-track"><div id="shopBarFill" class="shop-rule-fill"></div></div>
+    </div>
+    <div class="shop-toolbar">
+      <div class="shop-filters" role="group" aria-label="Показать товары">
+        <button type="button" data-filter="buy" aria-pressed="false">Купить</button>
+        <button type="button" data-filter="stock" aria-pressed="false">Дома</button>
+        <button type="button" data-filter="all" aria-pressed="true">Все</button>
+      </div>
+      <div class="shop-utility">
+        <button type="button" class="text-btn" id="toggleHideChecked" aria-pressed="false">Скрыть купленное</button>
+        <button type="button" class="text-btn" id="copyShopping">Скопировать</button>
+        <button type="button" class="text-btn danger" id="resetWeekShop">Сбросить</button>
+      </div>
+    </div>
+    <p id="copyStatus" class="saved-note" role="status"></p>
+    <textarea id="copyFallback" hidden readonly aria-label="Список для копирования" rows="7" style="width:100%"></textarea>
+    <div id="purchases"></div>
+  </section>
+
+  <section class="panel" id="calculator" hidden>
+    <h2>Калькулятор КБЖУ</h2>
+    <p class="muted">Расчёт для своего блюда. Все продукты и свои записи сохраняются в этом браузере.</p>
+    <div class="calc-layout">
+      <form id="calcForm" class="calc-form">
+        <div class="presets" aria-label="Быстро добавить продукт">
+          <button type="button" data-preset="mi:50">+ Молоко 50 г</button>
+          <button type="button" data-preset="su:5">+ Сахар 5 г</button>
+          <button type="button" data-preset="oi:5">+ Масло 5 г</button>
+        </div>
+        <button id="addOwn" class="ghost-btn" type="button" aria-pressed="false" style="width:100%;margin-bottom:8px">+ Добавить свой продукт с упаковки</button>
+        <label for="calcProduct">Продукт</label><select id="calcProduct"></select>
+        <label for="calcWeight">Вес продукта до готовки, г</label><input id="calcWeight" type="number" min="1" max="10000" step="any" inputmode="decimal" required placeholder="Например, 150">
+        <div id="customFields" hidden>
+          <label for="customName">Название</label><input id="customName" maxlength="80" placeholder="Например, сыр">
+          <p class="saved-note" style="margin:10px 0 2px">КБЖУ на 100 г с упаковки:</p>
+          <div class="calc-grid">
+            <div><label for="customK">Ккал</label><input id="customK" type="number" min="0" max="900" step="any" inputmode="decimal"></div>
+            <div><label for="customB">Белки, г</label><input id="customB" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+            <div><label for="customF">Жиры, г</label><input id="customF" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+            <div><label for="customC">Углеводы, г</label><input id="customC" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+          </div>
+        </div>
+        <p class="calc-message" id="calcMessage" role="alert"></p>
+        <button class="primary-btn" type="submit">Добавить в блюдо</button>
+      </form>
+      <div class="calc-result">
+        <div class="calc-res-head">
+          <h3>Состав блюда</h3>
+          <button type="button" class="text-btn danger" id="clearCalc" hidden>Очистить</button>
+        </div>
+        <div id="calcItems" style="margin-top:10px"></div>
+        <output id="calcTotal" aria-live="polite"></output>
+        <div class="calc-grid" style="margin-top:8px">
+          <div><label for="cookedWeight">Готовое блюдо, г</label><input id="cookedWeight" type="number" min="1" max="50000" step="any" inputmode="decimal" placeholder="После варки"></div>
+          <div><label for="portionWeight">Ваша порция, г</label><input id="portionWeight" type="number" min="1" max="50000" step="any" inputmode="decimal" placeholder="Например, 250"></div>
+        </div>
+        <p id="portionError" class="calc-message" role="alert"></p>
+        <output id="portionTotal" aria-live="polite"></output>
+        <p class="saved-note" style="margin-top:12px">Крупы указывайте сухими; мясо, рыбу и овощи — в очищенном сыром виде.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel intro" id="intro" hidden>
+    <h2>Памятка от тренера Эли</h2>
+    <p class="muted" style="margin-bottom:18px">Короткие правила, чтобы план легко вписался в ваш день.</p>
+    <div style="max-width:65ch">
+      <p>Жанна, мы с вами встречаемся на тренировках, и мне важно, чтобы питание помогало вам чувствовать лёгкость и силу без лишних ограничений. Здесь нет свинины, бобовых и цитрусовых, а на завтрак каждый день есть что-то сладкое.</p>
+      <p>Попробуйте пожить по этому плану первую неделю в спокойном темпе. Если какое-то блюдо не подойдёт, окажется неудобным в готовке или появится ощущение голода — расскажите мне на тренировке, и мы скорректируем меню.</p>
+    </div>
+    <div class="editorial-note">
+      <strong>Взвешивание продуктов</strong>
+      <p>Крупы и макароны взвешивайте сухими. Мясо и рыбу — сырыми (рыбу после размораживания и удаления костей). Овощи и фрукты указаны в очищенном виде, яйца — без скорлупы (одно яйцо ~50 г).</p>
+      <p>Масло и сахар уже включены в порции. Всё, что добавляете в напитки или блюда сверх плана, учитывайте отдельно.</p>
+    </div>
+    <div class="editorial-note">
+      <strong>Стевия, замены и хранение</strong>
+      <p>Дни тренировок можно двигать под ваше расписание: перекус удобно взять с собой или съесть после занятия.</p>
+      <p>В сладких завтраках сахар можно заменить жидким подсластителем Fit Parad со стевией в каплях (есть в списке покупок): 1–2 капли заменяют ~1 ч. л. (5 г) сахара, на порцию достаточно 2–5 капель по вкусу. Капли растворять не нужно — добавляйте прямо в тесто, кашу или творог (блюдо станет легче примерно на 40–48 ккал). При замене продуктов сверяйте этикетку на отсутствие свинины, бобовых и цитрусовых.</p>
+      <p>Замороженные продукты размораживайте в холодильнике; готовьте птицу до 74 °C, рыбу до 63 °C, блюда с яйцом до 71 °C.</p>
+    </div>
+    <div class="coach-signature">
+      <div class="coach-sign-name">Тренер Эля</div>
+      <p>Индивидуальный рацион составлен с учётом двух тренировок в неделю. Если изменятся цели, самочувствие или появятся рекомендации врача — скажите мне, чтобы я обновила программу.</p>
+    </div>
+    <div class="fridge-sheet" id="fridgeSheet">
+      <div class="fridge-head">
+        <h3>Шпаргалка на холодильник</h3>
+        <span class="fridge-author">Тренер Эля · для Жанны</span>
+      </div>
+      <div class="fridge-cols">
+        <div class="fridge-col">
+          <h4>Правила на кухне</h4>
+          <ul class="fridge-list">
+            <li><strong>Крупы и паста:</strong> взвешивайте сухими.</li>
+            <li><strong>Мясо, птица и рыба:</strong> взвешивайте сырыми (рыбу после разморозки и без костей).</li>
+            <li><strong>Овощи, фрукты, яйца:</strong> в очищенном виде; 1 яйцо ≈ 50 г.</li>
+            <li><strong>Масло и сахар:</strong> уже включены в порции. Добавки в напитки сверх плана учитывайте отдельно.</li>
+            <li><strong>Стевия Fit Parad (0 ккал):</strong> вместо 10–12 г сахара добавьте 2–5 капель в тесто, кашу или творог (растворять не нужно; −40…48 ккал).</li>
+            <li><strong>Исключения:</strong> без свинины, бобовых и цитрусовых (проверяйте составы).</li>
+            <li><strong>Температура и хранение:</strong> размораживайте в холодильнике; птица 74 °C, рыба 63 °C, блюда с яйцом 71 °C.</li>
+          </ul>
+        </div>
+        <div class="fridge-col">
+          <h4>Быстрые замены продуктов</h4>
+          <ul class="fridge-list">
+            <li><strong>Ягоды (1:1):</strong> черника ↔ клубника ↔ вишня.</li>
+            <li><strong>Мясо и птица (1:1):</strong> филе курицы ↔ индейка ↔ нежирная говядина.</li>
+            <li><strong>Рыба:</strong> филе минтая 150 г ↔ ~100 г курицы/индейки; скумбрия ↔ минтай.</li>
+            <li><strong>Крупы и паста (1:1 сухими):</strong> гречка ↔ бурый рис ↔ перловка ↔ фузилли.</li>
+            <li><strong>Картофель 125 г:</strong> ↔ ~30 г сухой крупы или ~210 г тыквы.</li>
+            <li><strong>Фрукты:</strong> яблоко ↔ груша (1:1); банан 100 г ↔ ~160 г яблока/груши.</li>
+            <li><strong>Овощи:</strong> брокколи ↔ цветная ↔ белокочанная ↔ тыква ↔ морковь ↔ свёкла; свежие огурец ↔ томат (1:1).</li>
+            <li><strong>Кисломолочное (1:1):</strong> кефир 2,5% ↔ греческий йогурт 2%.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fridge-foot">
+        <span>Дни тренировок можно двигать под ваше расписание — перекус удобно брать с собой.</span>
+        <span>Без свинины, бобовых и цитрусовых</span>
+      </div>
+    </div>
+    <div class="print-actions">
+      <button class="primary-btn" style="margin-top:0" type="button" onclick="printFridgeSheet()">Распечатать шпаргалку (1 лист A4)</button>
+      <button class="ghost-btn" type="button" onclick="window.print()">Распечатать весь план (PDF)</button>
+    </div>
+  </section>
+
+  <footer>Персональный план питания для Жанны — разработала тренер Эля. Перед заказом проверяйте фактическую фасовку и вес продуктов.</footer>
+</main>
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх" hidden>↑</button>
+<script>
+const plan={"weeks":[[{"w":1,"d":1,"training":false,"meals":[{"name":"Блинчики с творогом и яблоком","items":{"fl":38,"mi":110,"eg":50,"tv":100,"ap":125,"su":12,"oi":4},"how":"Разбейте яйцо в миску и размешайте с молоком и сахаром. Постепенно добавьте муку, чтобы получилось однородное тесто. Вымойте и очистите яблоко, удалите сердцевину, нарежьте и припустите под крышкой с небольшим количеством воды до мягкости. Смажьте сковороду указанным количеством масла и испеките тонкие блинчики с двух сторон до полной готовности. Выложите на них творог и яблоко, затем сверните. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З02","values":[508.76,28.809,16.817999999999998,62.39,4.026],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Курица с гречкой и капустным салатом","items":{"ch":158,"bu":36,"ca":160,"cr":70,"oi":4,"br":19},"how":"Гречку отварите в воде. Куриное филе приготовьте на сковороде под крышкой или запеките до готовности. Капусту и морковь нашинкуйте, добавьте отмеренное масло. Подайте с хлебом.","g":1,"code":"О01-1","values":[444.03000000000003,43.556000000000004,9.444,48.823,10.509999999999998]},{"name":"Минтай и картофель на противне","items":{"fi":159,"po":125,"cf":200,"oi":8,"yo":70},"how":"Картофель нарежьте и вместе с цветной капустой смешайте с отмеренным маслом. Запекайте при 200 °C до мягкости. Филе минтая разморозьте в холодильнике и запеките отдельно до готовности. Подавайте с йогуртом.","g":2,"code":"У01","values":[374.69,36.84,11.715,34.214999999999996,7.35]},{"name":"Творожный тост, огурец и яблоко","items":{"tv":113,"br":40,"cu":90,"ap":120,"oi":4},"how":"Подсушите хлеб. Добавьте творог, нарезанный огурец и отмеренное масло. Яблоко подайте отдельно.","g":3,"code":"П08","values":[328.13,20.9,10.22,40.575,5.33]}],"values":[1655.6100000000001,130.10500000000002,48.197,186.003,27.215999999999994],"produce":765,"score":0.38999999999987267},{"w":1,"d":2,"training":true,"meals":[{"name":"Запечённая овсянка с яблоком и орехами","items":{"oa":45,"tv":110,"eg":50,"ap":150,"mi":60,"su":12,"oi":3,"wa":10},"how":"Смешайте овсяную крупу с яйцом, молоком, творогом и сахаром. Добавьте нарезанное яблоко и выложите в форму, смазанную указанным количеством масла. Запекайте при 180 °C до полной готовности яйца. Подавайте с измельчёнными орехами. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З10-2","values":[600,32.24,24.419999999999998,65.78999999999999,8.77],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Индейка с бурым рисом и брокколи","items":{"tu":146,"ri":36,"bc":190,"cr":80,"oi":5},"how":"Рис отварите в воде до мягкости. Индейку нарежьте и приготовьте с брокколи и морковью под крышкой, добавив масло и немного воды.","g":1,"code":"О02-2","values":[413.74000000000007,42.519999999999996,9.086,42.36,9.2]},{"name":"Индейка с гречкой и капустой","items":{"tu":125,"bu":29,"ca":170,"cr":80,"oi":7},"how":"Гречку отварите. Индейку, капусту и морковь нарежьте и потушите с маслом и водой до готовности.","g":2,"code":"У03","values":[374.40000000000003,35.45,10.7,36.68,9.39]},{"name":"Кефир, банан и грецкий орех","items":{"ke":225,"bn":94,"wa":11},"how":"Подайте кефир, очищенный банан и отмеренные орехи.","g":3,"code":"П03","values":[268.1,9.681000000000001,13.079,31.939000000000004,3.181]}],"values":[1656.2400000000002,119.89099999999999,57.285000000000004,176.76899999999998,30.541],"produce":764,"score":0.9600000000000364},{"w":1,"d":3,"training":false,"meals":[{"name":"Сладкие гренки с вишней","items":{"br":68,"eg":50,"mi":60,"ce":110,"yo":180,"su":12,"oi":4},"how":"Вишню прогрейте до кипения с небольшим количеством воды и остудите. Яйцо размешайте с молоком и сахаром, окуните в смесь ломтики хлеба. Готовьте гренки с обеих сторон на указанном количестве масла до полной готовности яйца. Подайте с йогуртом и вишней. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З09","values":[508.40000000000003,26.652,14.738000000000001,68.48600000000002,5.16],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Фузилли с говядиной и томатами","items":{"be":138,"pa":36,"to":180,"on":45,"cr":60,"oi":6},"how":"Отварите фузилли. Мелко нарежьте мясо и овощи. Потушите их с маслом и водой до полной готовности, смешайте с пастой.","g":1,"code":"О03","values":[410.04,35.294999999999995,11.385,42.057,5.685]},{"name":"Курица с картофелем и брокколи","items":{"ch":142,"po":115,"bc":200,"oi":7,"yo":80},"how":"Картофель нарежьте, смешайте с маслом и запеките. Рядом приготовьте куриное филе до полной готовности. Брокколи отварите или приготовьте на пару. Подайте с йогуртом.","g":2,"code":"У06-3","values":[415.99,45.14,12.944999999999999,33.085,8.530000000000001]},{"name":"Кефир, груша и хлеб","items":{"ke":225,"pe":135,"br":37,"wa":7},"how":"Грушу нарежьте. Подайте с кефиром, хлебом и орехами.","g":3,"code":"П06","values":[319.22,11.317,10.546,48.128,6.5040000000000004]}],"values":[1653.65,118.404,49.614,191.75600000000003,25.879],"produce":730,"score":0.3500000000001364},{"w":1,"d":4,"training":false,"meals":[{"name":"Сырники с грушей и какао","items":{"tv":140,"eg":50,"fl":23,"co":6,"pe":130,"yo":55,"su":12,"oi":4},"how":"Смешайте творог, яйцо, муку, какао и сахар. Сформируйте небольшие сырники. Готовьте на сковороде с указанным количеством масла с двух сторон под крышкой до полной готовности. Грушу вымойте, очистите и нарежьте. Подайте сырники с грушей и йогуртом. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З08","values":[518.6500000000001,35.239,18.823,54.09,6.151],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Курица с перловкой и тыквой","items":{"ch":142,"ba":38,"pk":200,"on":45,"oi":6},"how":"Перловку отварите до мягкости. Курицу, тыкву и лук нарежьте и потушите с маслом и водой под крышкой до готовности.","g":1,"code":"О04-4","values":[441.32,37.535,10.289,53.425,10.693000000000001]},{"name":"Минтай с перловкой и свёклой","items":{"fi":163,"ba":29,"bt":180,"oi":9,"yo":80},"how":"Рыбу разморозьте в холодильнике и запеките до готовности. Перловку отварите, свёклу отварите или запеките. Добавьте масло, подайте с йогуртом.","g":2,"code":"У09","values":[419.96000000000004,37.459999999999994,12.966999999999999,40.36,9.564]},{"name":"Греческий йогурт, груша и орехи","items":{"yo":189,"pe":124,"wa":13},"how":"Нарежьте грушу, подайте с натуральным йогуртом и орехами.","g":3,"code":"П01","values":[274.392,15.702000000000002,12.38,28.567,4.715000000000001]}],"values":[1654.3220000000001,125.93599999999999,54.459,176.442,31.123],"produce":679,"score":2.077999999999747},{"w":1,"d":5,"training":true,"meals":[{"name":"Шоколадная овсянка с черникой","items":{"oa":45,"mi":170,"yo":170,"co":7,"bl":100,"su":12,"wa":10},"how":"Овсяную крупу промойте, если это указано на упаковке. Добавьте молоко и воду и варите до мягкости по инструкции производителя, периодически помешивая. Вмешайте какао и сахар. Чернику прогрейте до кипения и остудите. Подайте кашу с йогуртом, черникой и измельчёнными орехами. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З06","values":[534.96,27.159999999999997,16.35,67.1,9.32],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Скумбрия с картофелем и свёклой","items":{"ma":120,"po":130,"bt":155,"oi":4,"yo":70},"how":"Рыбу разморозьте в холодильнике, очистите и отделите мякоть от костей. Картофель и свёклу нарежьте, добавьте масло и запеките. Рыбу приготовьте до готовности, подайте с овощами и йогуртом.","g":1,"code":"О06","values":[492.71,32.300000000000004,22.519999999999996,40.57,7.199999999999999]},{"name":"Индейка с фузилли и свежим салатом","items":{"tu":150,"pa":26,"to":150,"cu":130,"oi":4},"how":"Отварите фузилли и отдельно полностью приготовьте филе. Нарежьте овощи, добавьте масло и подайте как салат к пасте и индейке.","g":2,"code":"У07-5","values":[340.84000000000003,40.39999999999999,7.9499999999999975,28.652,3.23]},{"name":"Йогурт с клубникой, орехами и хлебом","items":{"yo":185,"st":131,"wa":13,"br":21},"how":"Ягоды прогрейте до кипения, остудите и смешайте с йогуртом и орехами. Хлеб подайте отдельно.","g":3,"code":"П04","values":[294.72,17.397,12.564,30.703000000000003,4.672000000000001]}],"values":[1663.2300000000002,117.25699999999998,59.38399999999999,167.025,24.422],"produce":666,"score":15.102000000000231},{"w":1,"d":6,"training":false,"meals":[{"name":"Овсяные оладьи с грушей","items":{"oa":45,"eg":50,"ke":75,"pe":145,"yo":135,"su":12,"oi":4},"how":"Измельчите овсяную крупу. Смешайте её с яйцом, кефиром и сахаром, дайте смеси немного постоять. Грушу вымойте, очистите и удалите сердцевину. Половину нарежьте и добавьте в тесто. Приготовьте небольшие оладьи с двух сторон под крышкой на указанном количестве масла до полной готовности. Подавайте с оставшейся грушей и йогуртом. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З05","values":[521.43,24.205,16.919999999999998,69.96000000000001,8.995000000000001],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Курица с фузилли и цветной капустой","items":{"ch":133,"pa":36,"cf":200,"to":115,"oi":6},"how":"Отварите фузилли. Тушите нарезанное филе, цветную капусту и томаты с отмеренным маслом и несколькими ложками воды. Соедините с пастой.","g":1,"code":"О09","values":[398.24,39.335,10.875,38.977000000000004,7.06]},{"name":"Курица с гречкой и тыквой","items":{"ch":125,"bu":30,"pk":190,"oi":7,"to":130},"how":"Гречку отварите. Курицу и тыкву нарежьте и потушите с маслом и небольшим количеством воды до готовности. Томат подайте свежим.","g":2,"code":"У10","values":[411.4,34.47,11.475,47.1,8.36]},{"name":"Йогурт с бананом и черникой","items":{"yo":216,"bn":90,"bl":71,"wa":9},"how":"Чернику прогрейте до кипения и остудите. Смешайте с йогуртом, бананом и орехами.","g":3,"code":"П07","values":[315.078,17.974999999999998,10.600000000000001,37.56999999999999,4.646999999999999]}],"values":[1646.148,115.98499999999999,49.87,193.607,29.061999999999998],"produce":941,"score":0.8520000000000891},{"w":1,"d":7,"training":false,"meals":[{"name":"Банановые панкейки с творогом","items":{"bn":110,"eg":50,"fl":34,"tv":120,"mi":60,"oi":4,"su":10},"how":"Очищенный банан разомните вилкой. Добавьте яйцо и молоко, перемешайте, затем вмешайте муку. Разогрейте сковороду с указанным количеством масла и приготовьте небольшие панкейки с двух сторон на умеренном огне до полной готовности. Подайте с творогом. Указанный сахар добавьте в тесто вместе с яйцом и молоком.","g":0,"code":"З07","values":[520.28,30.631999999999998,17.104,63.41,3.778],"extraSugarInstruction":"Указанный сахар добавьте в тесто вместе с яйцом и молоком."},{"name":"Индейка с перловкой и морковью","items":{"tu":129,"ba":38,"cr":125,"ca":130,"oi":6},"how":"Перловку отварите до мягкости. Индейку, морковь и капусту нарежьте и потушите с маслом и небольшим количеством воды до готовности.","g":1,"code":"О10","values":[402.77,36.285,9.454,45.38,12.678]},{"name":"Омлет с брокколи и творогом","items":{"eg":100,"tv":130,"bc":230,"to":120,"br":32,"oi":4},"how":"Брокколи приготовьте по инструкции на упаковке, затем прогрейте на сковороде с указанным количеством масла и нарезанным томатом. Влейте взбитые яйца и готовьте под крышкой до полной готовности. Подайте с творогом и хлебом.","g":2,"code":"У08","values":[491.24,41.848,22.714,33.434,9.94]},{"name":"Творог с яблоком и орехами","items":{"tv":105,"ap":135,"wa":10},"how":"Нарежьте яблоко и смешайте с творогом. Добавьте орехи.","g":3,"code":"П02","values":[252.15,17.675,12.04,21.575,3.91]}],"values":[1666.44,126.44,61.312,163.79899999999998,30.306],"produce":850,"score":12.440000000000055}],[{"w":2,"d":1,"training":false,"meals":[{"name":"Блинчики с черничной начинкой","items":{"fl":38,"mi":100,"eg":50,"tv":110,"bl":110,"su":12,"oi":4},"how":"Испеките тонкие блины из муки, яйца и молока на отмеренном масле. Чернику проварите с сахаром и подайте с творогом как начинку. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З12","values":[513.06,30.384,17.137999999999998,55.269999999999996,3.6660000000000004],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Рагу из индейки с картофелем","items":{"tu":142,"po":144,"cr":100,"ca":120,"on":40,"oi":6,"br":19},"how":"Индейку, картофель, морковь, капусту и лук нарежьте. Добавьте масло и немного воды, тушите под крышкой до полной готовности индейки и мягкости овощей. Подайте с хлебом.","g":1,"code":"О05","values":[451.21,39.846,9.458000000000002,54.543,10.597999999999999]},{"name":"Говядина с перловкой и морковью","items":{"be":125,"ba":29,"cr":120,"on":50,"oi":8,"cu":120},"how":"Перловку отварите до мягкости. Говядину, морковь и лук нарежьте и тушите с маслом и водой до готовности мяса. Подайте с нарезанным огурцом.","g":2,"code":"У05","values":[390.65999999999997,30.369999999999997,12.536999999999999,40.21,9.334]},{"name":"Йогурт с клубникой, орехами и хлебом","items":{"yo":185,"st":131,"wa":13,"br":21},"how":"Ягоды прогрейте до кипения, остудите и смешайте с йогуртом и орехами. Хлеб подайте отдельно.","g":3,"code":"П04","values":[294.72,17.397,12.564,30.703000000000003,4.672000000000001]}],"values":[1649.6499999999999,117.99699999999999,51.696999999999996,180.726,28.27],"produce":791,"score":10.649999999999864},{"w":2,"d":2,"training":true,"meals":[{"name":"Банановые панкейки с творогом","items":{"bn":110,"eg":50,"fl":34,"tv":120,"mi":60,"oi":4,"su":10},"how":"Очищенный банан разомните вилкой. Добавьте яйцо и молоко, перемешайте, затем вмешайте муку. Разогрейте сковороду с указанным количеством масла и приготовьте небольшие панкейки с двух сторон на умеренном огне до полной готовности. Подайте с творогом. Указанный сахар добавьте в тесто вместе с яйцом и молоком.","g":0,"code":"З07","values":[520.28,30.631999999999998,17.104,63.41,3.778],"extraSugarInstruction":"Указанный сахар добавьте в тесто вместе с яйцом и молоком."},{"name":"Минтай с бурым рисом и брокколи","items":{"fi":163,"ri":36,"bc":220,"oi":8,"br":22},"how":"Рис отварите по инструкции на упаковке. Размороженное филе минтая запеките до готовности. Брокколи приготовьте по указаниям на упаковке, добавьте отмеренное масло и подайте с рисом, рыбой и хлебом.","g":1,"code":"О07","values":[423.34,36.827999999999996,10.87,46.614,8.959999999999999]},{"name":"Курица с гречкой и тыквой","items":{"ch":150,"bu":30,"pk":190,"oi":4,"to":130},"how":"Гречку отварите. Курицу и тыкву нарежьте и потушите с маслом и небольшим количеством воды до готовности. Томат подайте свежим.","g":2,"code":"У10-9","values":[411.9,39.970000000000006,9.1,47.1,8.36]},{"name":"Творог с вишней и хлебом","items":{"tv":116,"ce":113,"br":37,"wa":6},"how":"Вишню прогрейте до кипения, остудите и добавьте к творогу. Подайте орехи и хлеб отдельно.","g":3,"code":"П05","values":[308.49,22.179999999999996,10.273,33.997,4.0600000000000005]}],"values":[1664.01,129.61,47.346999999999994,191.12099999999998,25.158],"produce":763,"score":9.509999999999991},{"w":2,"d":3,"training":false,"meals":[{"name":"Сырники с клубникой","items":{"tv":150,"eg":50,"fl":22,"su":12,"st":110,"yo":60,"oi":4},"how":"Смешайте творог, яйцо, муку и сахар. Сформируйте 3–4 сырника и приготовьте под крышкой с отмеренным маслом. Клубнику прогрейте до кипения, остудите и подайте с йогуртом. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З01","values":[473.62,35.736,18.662,41.550000000000004,2.904],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Говядина с гречкой и свёклой","items":{"be":133,"bu":36,"bt":150,"on":40,"oi":6,"yo":65},"how":"Отварите гречку. Свёклу отварите или запеките до мягкости. Говядину и лук потушите с маслом и водой до полной готовности. Подайте с нарезанной свёклой и йогуртом.","g":1,"code":"О08","values":[444.02000000000004,38.669999999999995,12.71,44.61,8.48]},{"name":"Скумбрия с тыквой и брокколи","items":{"ma":112,"pk":250,"bc":170,"oi":4,"br":28},"how":"Скумбрию разморозьте в холодильнике и отделите мякоть от костей. Тыкву нарежьте и запеките с маслом до мягкости. Рыбу запеките до готовности, брокколи приготовьте по инструкции на упаковке. Подайте с хлебом.","g":2,"code":"У04","values":[490.96000000000004,30.504,20.564,50.766,11.5]},{"name":"Творог с яблоком и орехами","items":{"tv":105,"ap":135,"wa":10},"how":"Нарежьте яблоко и смешайте с творогом. Добавьте орехи.","g":3,"code":"П02","values":[252.15,17.675,12.04,21.575,3.91]}],"values":[1660.7500000000002,122.585,63.976,158.50099999999998,26.794],"produce":855,"score":17.750000000000227},{"w":2,"d":4,"training":false,"meals":[{"name":"Запечённая овсянка с яблоком","items":{"oa":45,"tv":110,"eg":50,"ap":150,"mi":60,"su":12,"oi":3},"how":"Смешайте овсянку с яйцом, молоком, творогом и сахаром, добавьте кусочки яблока. Смажьте форму указанным количеством масла и запекайте при 180 °C около 25–30 минут до схватывания центра. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З10","values":[534.6,30.72,17.9,64.41999999999999,8.1],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Индейка с фузилли и тыквой","items":{"tu":133,"pa":36,"pk":180,"on":45,"oi":6},"how":"Фузилли отварите по инструкции на упаковке. Индейку, лук и тыкву нарежьте и тушите с указанным количеством масла и водой под крышкой до полной готовности. Смешайте с фузилли.","g":1,"code":"О13","values":[428.54,37.925,9.605,50.337,5.444999999999999]},{"name":"Минтай и картофель на противне","items":{"fi":159,"po":125,"cf":200,"oi":7,"yo":70},"how":"Картофель нарежьте и вместе с цветной капустой смешайте с отмеренным маслом. Запекайте при 200 °C до мягкости. Филе минтая разморозьте в холодильнике и запеките отдельно до готовности. Подавайте с йогуртом.","g":2,"code":"У01","values":[365.69,36.84,10.715,34.214999999999996,7.35]},{"name":"Кефир, груша и хлеб","items":{"ke":225,"pe":135,"br":37,"wa":7},"how":"Грушу нарежьте. Подайте с кефиром, хлебом и орехами.","g":3,"code":"П06","values":[319.22,11.317,10.546,48.128,6.5040000000000004]}],"values":[1648.0500000000002,116.80199999999999,48.766,197.09999999999997,27.398999999999997],"produce":710,"score":10.050000000000182},{"w":2,"d":5,"training":true,"meals":[{"name":"Сладкие гренки с вишней","items":{"br":68,"eg":50,"mi":60,"ce":110,"yo":180,"su":12,"oi":4},"how":"Вишню прогрейте до кипения с небольшим количеством воды и остудите. Яйцо размешайте с молоком и сахаром, окуните в смесь ломтики хлеба. Готовьте гренки с обеих сторон на указанном количестве масла до полной готовности яйца. Подайте с йогуртом и вишней. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З09","values":[508.40000000000003,26.652,14.738000000000001,68.48600000000002,5.16],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Курица с гречкой и капустным салатом","items":{"ch":138,"bu":36,"ca":160,"cr":70,"oi":6,"br":19},"how":"Гречку отварите в воде. Куриное филе приготовьте на сковороде под крышкой или запеките до готовности. Капусту и морковь нашинкуйте, добавьте отмеренное масло. Подайте с хлебом.","g":1,"code":"О01","values":[440.03000000000003,39.156,10.944,48.823,10.509999999999998]},{"name":"Индейка с гречкой и капустой","items":{"tu":140,"bu":29,"ca":170,"cr":80,"oi":7},"how":"Гречку отварите. Индейку, капусту и морковь нарежьте и потушите с маслом и водой до готовности.","g":2,"code":"У03-12","values":[390.90000000000003,38.9,10.999999999999998,36.68,9.39]},{"name":"Йогурт с бананом и черникой","items":{"yo":216,"bn":90,"bl":71,"wa":9},"how":"Чернику прогрейте до кипения и остудите. Смешайте с йогуртом, бананом и орехами.","g":3,"code":"П07","values":[315.078,17.974999999999998,10.600000000000001,37.56999999999999,4.646999999999999]}],"values":[1654.4080000000001,122.68299999999999,47.282000000000004,191.55900000000003,29.706999999999997],"produce":751,"score":19.09199999999987},{"w":2,"d":6,"training":false,"meals":[{"name":"Творожная запеканка с вишней","items":{"tv":155,"eg":50,"oa":27,"ce":120,"yo":75,"su":12,"oi":3},"how":"Смешайте творог, яйцо, измельчённую овсянку и сахар. Вмешайте вишню, выложите в форму, слегка смазанную указанным количеством масла. Запекайте при 180 °C около 25–35 минут до схватывания центра. Подайте с йогуртом. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З04","values":[523.6500000000001,39.21,19.73,48.565,4.62],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Курица с перловкой и тыквой","items":{"ch":153,"ba":38,"pk":200,"on":45,"oi":5},"how":"Перловку отварите до мягкости. Курицу, тыкву и лук нарежьте и потушите с маслом и водой под крышкой до готовности.","g":1,"code":"О04-13","values":[444.42,39.955,9.564,53.425,10.693000000000001]},{"name":"Индейка с картофельно-тыквенным пюре","items":{"tu":135,"po":96,"pk":180,"bc":130,"mi":60,"oi":6},"how":"Сварите картофель и тыкву, слейте воду и разомните с молоком и частью масла. Остальное масло используйте для приготовления индейки. Брокколи подайте отдельно.","g":2,"code":"У12-13","values":[422.12,40.589999999999996,10.318,46.92,9.612]},{"name":"Кефир, банан и грецкий орех","items":{"ke":225,"bn":94,"wa":11},"how":"Подайте кефир, очищенный банан и отмеренные орехи.","g":3,"code":"П03","values":[268.1,9.681000000000001,13.079,31.939000000000004,3.181]}],"values":[1658.29,129.436,52.691,180.849,28.106000000000005],"produce":769,"score":9.789999999999964},{"w":2,"d":7,"training":false,"meals":[{"name":"Овсяноблин с бананом и какао","items":{"oa":41,"eg":50,"mi":60,"bn":100,"co":6,"yo":150,"oi":4,"su":10},"how":"Овсяную крупу измельчите, смешайте с яйцом, молоком, какао, сахаром и частью размятого банана. Разогрейте сковороду с указанным количеством масла, приготовьте под крышкой с обеих сторон до полной готовности. Подайте с йогуртом и оставшимся бананом. Указанный сахар добавьте в тесто вместе с яйцом и молоком.","g":0,"code":"З03","values":[525.0999999999999,26.35,17,68.57,8.2],"extraSugarInstruction":"Указанный сахар добавьте в тесто вместе с яйцом и молоком."},{"name":"Скумбрия с перловкой и томатами","items":{"ma":116,"ba":34,"to":170,"cu":120,"oi":4,"yo":60},"how":"Перловку отварите. Скумбрию разморозьте в холодильнике, отделите мякоть от костей и запеките до готовности. Нарежьте томат и огурец, добавьте масло. Подайте рыбу с перловкой, салатом и йогуртом.","g":1,"code":"О14","values":[470.24000000000007,31.546000000000003,22.226000000000003,36.59,7.943999999999999]},{"name":"Курица с картофелем и брокколи","items":{"ch":159,"po":115,"bc":200,"oi":4,"yo":80},"how":"Картофель нарежьте, смешайте с маслом и запеките. Рядом приготовьте куриное филе до полной готовности. Брокколи отварите или приготовьте на пару. Подайте с йогуртом.","g":2,"code":"У06-14","values":[407.69,48.88000000000001,10.37,33.085,8.530000000000001]},{"name":"Греческий йогурт, груша и орехи","items":{"yo":189,"pe":124,"wa":13},"how":"Нарежьте грушу, подайте с натуральным йогуртом и орехами.","g":3,"code":"П01","values":[274.392,15.702000000000002,12.38,28.567,4.715000000000001]}],"values":[1677.422,122.47800000000001,61.976,166.812,29.389],"produce":714,"score":9.577999999999975}],[{"w":3,"d":1,"training":false,"meals":[{"name":"Сырники с грушей и какао","items":{"tv":140,"eg":50,"fl":23,"co":6,"pe":130,"yo":55,"su":12,"oi":4},"how":"Смешайте творог, яйцо, муку, какао и сахар. Сформируйте небольшие сырники. Готовьте на сковороде с указанным количеством масла с двух сторон под крышкой до полной готовности. Грушу вымойте, очистите и нарежьте. Подайте сырники с грушей и йогуртом. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З08","values":[518.6500000000001,35.239,18.823,54.09,6.151],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Курица с фузилли и цветной капустой","items":{"ch":133,"pa":36,"cf":200,"to":115,"oi":6},"how":"Отварите фузилли. Тушите нарезанное филе, цветную капусту и томаты с отмеренным маслом и несколькими ложками воды. Соедините с пастой.","g":1,"code":"О09","values":[398.24,39.335,10.875,38.977000000000004,7.06]},{"name":"Минтай с перловкой и свёклой","items":{"fi":163,"ba":29,"bt":180,"oi":9,"yo":80},"how":"Рыбу разморозьте в холодильнике и запеките до готовности. Перловку отварите, свёклу отварите или запеките. Добавьте масло, подайте с йогуртом.","g":2,"code":"У09","values":[419.96000000000004,37.459999999999994,12.966999999999999,40.36,9.564]},{"name":"Йогурт с бананом и черникой","items":{"yo":216,"bn":90,"bl":71,"wa":9},"how":"Чернику прогрейте до кипения и остудите. Смешайте с йогуртом, бананом и орехами.","g":3,"code":"П07","values":[315.078,17.974999999999998,10.600000000000001,37.56999999999999,4.646999999999999]}],"values":[1651.928,130.009,53.265,170.997,27.421999999999997],"produce":786,"score":27.07199999999989},{"w":3,"d":2,"training":true,"meals":[{"name":"Шоколадная овсянка с черникой","items":{"oa":45,"mi":170,"yo":170,"co":7,"bl":100,"su":12,"wa":10},"how":"Овсяную крупу промойте, если это указано на упаковке. Добавьте молоко и воду и варите до мягкости по инструкции производителя, периодически помешивая. Вмешайте какао и сахар. Чернику прогрейте до кипения и остудите. Подайте кашу с йогуртом, черникой и измельчёнными орехами. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З06","values":[534.96,27.159999999999997,16.35,67.1,9.32],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Минтай с гречкой и цветной капустой","items":{"fi":172,"bu":36,"cf":220,"oi":8,"yo":75},"how":"Гречку отварите. Филе минтая разморозьте в холодильнике и запеките до готовности. Цветную капусту приготовьте по инструкции на упаковке, добавьте масло. Подавайте с йогуртом.","g":1,"code":"О11","values":[418.14000000000004,41.85,12.96,37.25,8.66]},{"name":"Курица с цветной капустой и рисом","items":{"ch":167,"cf":210,"ri":26,"oi":4,"cu":100},"how":"Рис отварите. Курицу нарежьте и приготовьте с цветной капустой и маслом под крышкой до полной готовности, при необходимости добавьте немного воды. Огурец подайте отдельно.","g":2,"code":"У02-16","values":[371.94,43.46000000000001,9.165000000000001,31.93,6.239999999999999]},{"name":"Творожный тост, огурец и яблоко","items":{"tv":113,"br":40,"cu":90,"ap":120,"oi":4},"how":"Подсушите хлеб. Добавьте творог, нарезанный огурец и отмеренное масло. Яблоко подайте отдельно.","g":3,"code":"П08","values":[328.13,20.9,10.22,40.575,5.33]}],"values":[1653.17,133.37,48.695,176.85500000000002,29.549999999999997],"produce":840,"score":31.029999999999745},{"w":3,"d":3,"training":false,"meals":[{"name":"Овсяные оладьи с грушей","items":{"oa":45,"eg":50,"ke":75,"pe":145,"yo":135,"su":12,"oi":4},"how":"Измельчите овсяную крупу. Смешайте её с яйцом, кефиром и сахаром, дайте смеси немного постоять. Грушу вымойте, очистите и удалите сердцевину. Половину нарежьте и добавьте в тесто. Приготовьте небольшие оладьи с двух сторон под крышкой на указанном количестве масла до полной готовности. Подавайте с оставшейся грушей и йогуртом. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З05","values":[521.43,24.205,16.919999999999998,69.96000000000001,8.995000000000001],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Фузилли с говядиной и томатами","items":{"be":138,"pa":36,"to":180,"on":45,"cr":60,"oi":6},"how":"Отварите фузилли. Мелко нарежьте мясо и овощи. Потушите их с маслом и водой до полной готовности, смешайте с пастой.","g":1,"code":"О03","values":[410.04,35.294999999999995,11.385,42.057,5.685]},{"name":"Индейка с картофельно-тыквенным пюре","items":{"tu":125,"po":96,"pk":180,"bc":130,"mi":60,"oi":6},"how":"Сварите картофель и тыкву, слейте воду и разомните с молоком и частью масла. Остальное масло используйте для приготовления индейки. Брокколи подайте отдельно.","g":2,"code":"У12","values":[411.12,38.29,10.118,46.92,9.612]},{"name":"Творог с вишней и хлебом","items":{"tv":116,"ce":113,"br":37,"wa":6},"how":"Вишню прогрейте до кипения, остудите и добавьте к творогу. Подайте орехи и хлеб отдельно.","g":3,"code":"П05","values":[308.49,22.179999999999996,10.273,33.997,4.0600000000000005]}],"values":[1651.0800000000002,119.96999999999998,48.696,192.93400000000003,28.352000000000004],"produce":853,"score":22.080000000000155},{"w":3,"d":4,"training":false,"meals":[{"name":"Творожная запеканка с вишней","items":{"tv":155,"eg":50,"oa":27,"ce":120,"yo":75,"su":12,"oi":3},"how":"Смешайте творог, яйцо, измельчённую овсянку и сахар. Вмешайте вишню, выложите в форму, слегка смазанную указанным количеством масла. Запекайте при 180 °C около 25–35 минут до схватывания центра. Подайте с йогуртом. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З04","values":[523.6500000000001,39.21,19.73,48.565,4.62],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Индейка с бурым рисом и брокколи","items":{"tu":153,"ri":36,"bc":190,"cr":80,"oi":4},"how":"Рис отварите в воде до мягкости. Индейку нарежьте и приготовьте с брокколи и морковью под крышкой, добавив масло и немного воды.","g":1,"code":"О02-18","values":[412.44000000000005,44.129999999999995,8.225999999999999,42.36,9.2]},{"name":"Скумбрия с рисом и морковью","items":{"ma":108,"ri":26,"cr":145,"cf":160,"oi":4},"how":"Рис отварите. Скумбрию разморозьте в холодильнике, отделите мякоть от костей и запеките до готовности. Морковь и цветную капусту потушите с маслом и водой до мягкости.","g":2,"code":"У11","values":[442.09,26.413,20.041999999999998,39.900000000000006,8.65]},{"name":"Кефир, банан и грецкий орех","items":{"ke":225,"bn":94,"wa":11},"how":"Подайте кефир, очищенный банан и отмеренные орехи.","g":3,"code":"П03","values":[268.1,9.681000000000001,13.079,31.939000000000004,3.181]}],"values":[1646.2800000000002,119.434,61.077,162.76399999999998,25.651],"produce":789,"score":32.7199999999998},{"w":3,"d":5,"training":true,"meals":[{"name":"Сырники с клубникой","items":{"tv":150,"eg":50,"fl":22,"su":12,"st":110,"yo":60,"oi":4},"how":"Смешайте творог, яйцо, муку и сахар. Сформируйте 3–4 сырника и приготовьте под крышкой с отмеренным маслом. Клубнику прогрейте до кипения, остудите и подайте с йогуртом. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З01","values":[473.62,35.736,18.662,41.550000000000004,2.904],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Скумбрия с картофелем и свёклой","items":{"ma":120,"po":130,"bt":155,"oi":4,"yo":70},"how":"Рыбу разморозьте в холодильнике, очистите и отделите мякоть от костей. Картофель и свёклу нарежьте, добавьте масло и запеките. Рыбу приготовьте до готовности, подайте с овощами и йогуртом.","g":1,"code":"О06","values":[492.71,32.300000000000004,22.519999999999996,40.57,7.199999999999999]},{"name":"Омлет с брокколи и творогом","items":{"eg":100,"tv":130,"bc":230,"to":120,"br":32,"oi":5},"how":"Брокколи приготовьте по инструкции на упаковке, затем прогрейте на сковороде с указанным количеством масла и нарезанным томатом. Влейте взбитые яйца и готовьте под крышкой до полной готовности. Подайте с творогом и хлебом.","g":2,"code":"У08","values":[500.24,41.848,23.714,33.434,9.94]},{"name":"Творог с яблоком и орехами","items":{"tv":105,"ap":135,"wa":10},"how":"Нарежьте яблоко и смешайте с творогом. Добавьте орехи.","g":3,"code":"П02","values":[252.15,17.675,12.04,21.575,3.91]}],"values":[1718.72,127.559,76.93599999999998,137.129,23.953999999999997],"produce":750,"score":213.66400000000007},{"w":3,"d":6,"training":false,"meals":[{"name":"Блинчики с черничной начинкой","items":{"fl":38,"mi":100,"eg":50,"tv":110,"bl":110,"su":12,"oi":4},"how":"Испеките тонкие блины из муки, яйца и молока на отмеренном масле. Чернику проварите с сахаром и подайте с творогом как начинку. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З12","values":[513.06,30.384,17.137999999999998,55.269999999999996,3.6660000000000004],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Рагу из индейки с картофелем","items":{"tu":142,"po":144,"cr":100,"ca":120,"on":40,"oi":6,"br":19},"how":"Индейку, картофель, морковь, капусту и лук нарежьте. Добавьте масло и немного воды, тушите под крышкой до полной готовности индейки и мягкости овощей. Подайте с хлебом.","g":1,"code":"О05","values":[451.21,39.846,9.458000000000002,54.543,10.597999999999999]},{"name":"Говядина с перловкой и морковью","items":{"be":125,"ba":29,"cr":120,"on":50,"oi":8,"cu":120},"how":"Перловку отварите до мягкости. Говядину, морковь и лук нарежьте и тушите с маслом и водой до готовности мяса. Подайте с нарезанным огурцом.","g":2,"code":"У05","values":[390.65999999999997,30.369999999999997,12.536999999999999,40.21,9.334]},{"name":"Йогурт с клубникой, орехами и хлебом","items":{"yo":185,"st":131,"wa":13,"br":21},"how":"Ягоды прогрейте до кипения, остудите и смешайте с йогуртом и орехами. Хлеб подайте отдельно.","g":3,"code":"П04","values":[294.72,17.397,12.564,30.703000000000003,4.672000000000001]}],"values":[1649.6499999999999,117.99699999999999,51.696999999999996,180.726,28.27],"produce":791,"score":28.649999999999864},{"w":3,"d":7,"training":false,"meals":[{"name":"Запечённая овсянка с яблоком","items":{"oa":45,"tv":110,"eg":50,"ap":150,"mi":60,"su":12,"oi":3},"how":"Смешайте овсянку с яйцом, молоком, творогом и сахаром, добавьте кусочки яблока. Смажьте форму указанным количеством масла и запекайте при 180 °C около 25–30 минут до схватывания центра. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З10","values":[534.6,30.72,17.9,64.41999999999999,8.1],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Курица с картофелем и салатом","items":{"ch":200,"po":144,"ca":170,"cu":130,"oi":4,"br":22},"how":"Картофель нарежьте и запеките с частью масла. Куриное филе запеките отдельно до полной готовности. Капусту и огурец нарежьте и заправьте оставшимся маслом. Подайте с хлебом.","g":1,"code":"О12-21","values":[478.82,51.62800000000001,9.576,50.234,9.168]},{"name":"Индейка с гречкой и капустой","items":{"tu":130,"bu":29,"ca":170,"cr":80,"oi":6},"how":"Гречку отварите. Индейку, капусту и морковь нарежьте и потушите с маслом и водой до готовности.","g":2,"code":"У03-21","values":[370.90000000000003,36.6,9.799999999999999,36.68,9.39]},{"name":"Греческий йогурт, груша и орехи","items":{"yo":189,"pe":124,"wa":13},"how":"Нарежьте грушу, подайте с натуральным йогуртом и орехами.","g":3,"code":"П01","values":[274.392,15.702000000000002,12.38,28.567,4.715000000000001]}],"values":[1658.7120000000002,134.65,49.656,179.901,31.373],"produce":824,"score":29.687999999999874}],[{"w":4,"d":1,"training":false,"meals":[{"name":"Шоколадная овсянка с творожным кремом и бананом","g":0,"code":"З13","items":{"oa":35,"tv":130,"bn":100,"yo":100,"co":5,"su":12,"wa":10},"values":[549,34.92000000000001,18.119999999999997,64.82000000000001,8.02],"how":"Овсяную крупу сварите в воде до мягкости по инструкции на упаковке. Творог смешайте с йогуртом, какао и указанным сахаром. Банан очистите и нарежьте. Подайте кашу с шоколадным кремом, бананом и измельчёнными орехами. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Индейка с перловкой и морковью","items":{"tu":129,"ba":38,"cr":125,"ca":130,"oi":8},"how":"Перловку отварите до мягкости. Индейку, морковь и капусту нарежьте и потушите с маслом и небольшим количеством воды до готовности.","g":1,"code":"О10","values":[420.77,36.285,11.454,45.38,12.678]},{"name":"Индейка с фузилли и свежим салатом","items":{"tu":120,"pa":26,"to":150,"cu":130,"oi":8},"how":"Отварите фузилли и отдельно полностью приготовьте филе. Нарежьте овощи, добавьте масло и подайте как салат к пасте и индейке.","g":2,"code":"У07","values":[343.84000000000003,33.5,11.35,28.652,3.23]},{"name":"Йогурт с бананом и черникой","items":{"yo":216,"bn":90,"bl":71,"wa":9},"how":"Чернику прогрейте до кипения и остудите. Смешайте с йогуртом, бананом и орехами.","g":3,"code":"П07","values":[315.078,17.974999999999998,10.600000000000001,37.56999999999999,4.646999999999999]}],"values":[1628.688,122.68,51.524,176.42200000000003,28.575],"produce":796,"score":38.708000000000084},{"w":4,"d":2,"training":true,"meals":[{"name":"Сладкие гренки с вишней","items":{"br":68,"eg":50,"mi":60,"ce":100,"yo":180,"su":12,"oi":4},"how":"Вишню прогрейте до кипения с небольшим количеством воды и остудите. Яйцо размешайте с молоком и сахаром, окуните в смесь ломтики хлеба. Готовьте гренки с обеих сторон на указанном количестве масла до полной готовности яйца. Подайте с йогуртом и вишней. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З09","values":[503.40000000000003,26.552,14.708000000000002,67.26600000000002,5],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Говядина с гречкой и свёклой","items":{"be":133,"bu":36,"bt":150,"on":40,"oi":6,"yo":65},"how":"Отварите гречку. Свёклу отварите или запеките до мягкости. Говядину и лук потушите с маслом и водой до полной готовности. Подайте с нарезанной свёклой и йогуртом.","g":1,"code":"О08","values":[444.02000000000004,38.669999999999995,12.71,44.61,8.48]},{"name":"Минтай и картофель на противне","items":{"fi":159,"po":125,"cf":200,"oi":8,"yo":70},"how":"Картофель нарежьте и вместе с цветной капустой смешайте с отмеренным маслом. Запекайте при 200 °C до мягкости. Филе минтая разморозьте в холодильнике и запеките отдельно до готовности. Подавайте с йогуртом.","g":2,"code":"У01","values":[374.69,36.84,11.715,34.214999999999996,7.35]},{"name":"Кефир, груша и хлеб","items":{"ke":225,"pe":135,"br":37,"wa":7},"how":"Грушу нарежьте. Подайте с кефиром, хлебом и орехами.","g":3,"code":"П06","values":[319.22,11.317,10.546,48.128,6.5040000000000004]}],"values":[1641.3300000000002,113.37899999999999,49.679,194.219,27.334],"produce":625,"score":37.669999999999845},{"w":4,"d":3,"training":false,"meals":[{"name":"Овсяные оладьи с грушей","items":{"oa":45,"eg":50,"ke":75,"pe":145,"yo":135,"su":12,"oi":4},"how":"Измельчите овсяную крупу. Смешайте её с яйцом, кефиром и сахаром, дайте смеси немного постоять. Грушу вымойте, очистите и удалите сердцевину. Половину нарежьте и добавьте в тесто. Приготовьте небольшие оладьи с двух сторон под крышкой на указанном количестве масла до полной готовности. Подавайте с оставшейся грушей и йогуртом. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З05","values":[521.43,24.205,16.919999999999998,69.96000000000001,8.995000000000001],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Индейка с фузилли и тыквой","items":{"tu":151,"pa":36,"pk":180,"on":45,"oi":4},"how":"Фузилли отварите по инструкции на упаковке. Индейку, лук и тыкву нарежьте и тушите с указанным количеством масла и водой под крышкой до полной готовности. Смешайте с фузилли.","g":1,"code":"О13-24","values":[430.34000000000003,42.065,7.965,50.337,5.444999999999999]},{"name":"Курица с картофелем и брокколи","items":{"ch":150,"po":115,"bc":200,"oi":5,"yo":80},"how":"Картофель нарежьте, смешайте с маслом и запеките. Рядом приготовьте куриное филе до полной готовности. Брокколи отварите или приготовьте на пару. Подайте с йогуртом.","g":2,"code":"У06-24","values":[406.79,46.900000000000006,11.145,33.085,8.530000000000001]},{"name":"Йогурт с клубникой, орехами и хлебом","items":{"yo":185,"st":131,"wa":13,"br":21},"how":"Ягоды прогрейте до кипения, остудите и смешайте с йогуртом и орехами. Хлеб подайте отдельно.","g":3,"code":"П04","values":[294.72,17.397,12.564,30.703000000000003,4.672000000000001]}],"values":[1653.28,130.567,48.594,184.085,27.642000000000003],"produce":701,"score":45.61999999999989},{"w":4,"d":4,"training":false,"meals":[{"name":"Блинчики с творогом и яблоком","items":{"fl":38,"mi":110,"eg":50,"tv":100,"ap":125,"su":12,"oi":4},"how":"Разбейте яйцо в миску и размешайте с молоком и сахаром. Постепенно добавьте муку, чтобы получилось однородное тесто. Вымойте и очистите яблоко, удалите сердцевину, нарежьте и припустите под крышкой с небольшим количеством воды до мягкости. Смажьте сковороду указанным количеством масла и испеките тонкие блинчики с двух сторон до полной готовности. Выложите на них творог и яблоко, затем сверните. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З02","values":[508.76,28.809,16.817999999999998,62.39,4.026],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Минтай с бурым рисом и брокколи","items":{"fi":163,"ri":36,"bc":220,"oi":8,"br":22},"how":"Рис отварите по инструкции на упаковке. Размороженное филе минтая запеките до готовности. Брокколи приготовьте по указаниям на упаковке, добавьте отмеренное масло и подайте с рисом, рыбой и хлебом.","g":1,"code":"О07","values":[423.34,36.827999999999996,10.87,46.614,8.959999999999999]},{"name":"Говядина с перловкой и морковью","items":{"be":125,"ba":29,"cr":120,"on":50,"oi":8,"cu":120},"how":"Перловку отварите до мягкости. Говядину, морковь и лук нарежьте и тушите с маслом и водой до готовности мяса. Подайте с нарезанным огурцом.","g":2,"code":"У05","values":[390.65999999999997,30.369999999999997,12.536999999999999,40.21,9.334]},{"name":"Творожный тост, огурец и яблоко","items":{"tv":113,"br":40,"cu":90,"ap":120,"oi":4},"how":"Подсушите хлеб. Добавьте творог, нарезанный огурец и отмеренное масло. Яблоко подайте отдельно.","g":3,"code":"П08","values":[328.13,20.9,10.22,40.575,5.33]}],"values":[1650.8899999999999,116.90700000000001,50.44499999999999,189.789,27.65],"produce":845,"score":28.110000000000127},{"w":4,"d":5,"training":true,"meals":[{"name":"Банановые панкейки с творогом","items":{"bn":110,"eg":50,"fl":34,"tv":120,"mi":60,"oi":4,"su":10},"how":"Очищенный банан разомните вилкой. Добавьте яйцо и молоко, перемешайте, затем вмешайте муку. Разогрейте сковороду с указанным количеством масла и приготовьте небольшие панкейки с двух сторон на умеренном огне до полной готовности. Подайте с творогом. Указанный сахар добавьте в тесто вместе с яйцом и молоком.","g":0,"code":"З07","values":[520.28,30.631999999999998,17.104,63.41,3.778],"extraSugarInstruction":"Указанный сахар добавьте в тесто вместе с яйцом и молоком."},{"name":"Скумбрия с перловкой и томатами","items":{"ma":116,"ba":34,"to":170,"cu":120,"oi":4,"yo":60},"how":"Перловку отварите. Скумбрию разморозьте в холодильнике, отделите мякоть от костей и запеките до готовности. Нарежьте томат и огурец, добавьте масло. Подайте рыбу с перловкой, салатом и йогуртом.","g":1,"code":"О14","values":[470.24000000000007,31.546000000000003,22.226000000000003,36.59,7.943999999999999]},{"name":"Курица с гречкой и тыквой","items":{"ch":134,"bu":30,"pk":190,"oi":5,"to":130},"how":"Гречку отварите. Курицу и тыкву нарежьте и потушите с маслом и небольшим количеством воды до готовности. Томат подайте свежим.","g":2,"code":"У10-26","values":[403.29999999999995,36.449999999999996,9.7,47.1,8.36]},{"name":"Греческий йогурт, груша и орехи","items":{"yo":189,"pe":124,"wa":13},"how":"Нарежьте грушу, подайте с натуральным йогуртом и орехами.","g":3,"code":"П01","values":[274.392,15.702000000000002,12.38,28.567,4.715000000000001]}],"values":[1668.212,114.32999999999998,61.410000000000004,175.667,24.797],"produce":844,"score":54.18400000000011},{"w":4,"d":6,"training":false,"meals":[{"name":"Сырники с грушей и какао","items":{"tv":140,"eg":50,"fl":23,"co":6,"pe":130,"yo":55,"su":12,"oi":4},"how":"Смешайте творог, яйцо, муку, какао и сахар. Сформируйте небольшие сырники. Готовьте на сковороде с указанным количеством масла с двух сторон под крышкой до полной готовности. Грушу вымойте, очистите и нарежьте. Подайте сырники с грушей и йогуртом. Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно.","g":0,"code":"З08","values":[518.6500000000001,35.239,18.823,54.09,6.151],"extraSugarInstruction":"Для этого завтрака используйте всё указанное количество сахара; дополнительно подслащать не нужно."},{"name":"Курица с картофелем и салатом","items":{"ch":191,"po":144,"ca":170,"cu":130,"oi":4,"br":22},"how":"Картофель нарежьте и запеките с частью масла. Куриное филе запеките отдельно до полной готовности. Капусту и огурец нарежьте и заправьте оставшимся маслом. Подайте с хлебом.","g":1,"code":"О12-27","values":[468.92,49.64800000000001,9.351,50.234,9.168]},{"name":"Курица с цветной капустой и рисом","items":{"ch":125,"cf":210,"ri":26,"oi":8,"cu":100},"how":"Рис отварите. Курицу нарежьте и приготовьте с цветной капустой и маслом под крышкой до полной готовности, при необходимости добавьте немного воды. Огурец подайте отдельно.","g":2,"code":"У02","values":[361.74,34.22,12.115,31.93,6.239999999999999]},{"name":"Творог с вишней и хлебом","items":{"tv":116,"ce":113,"br":37,"wa":6},"how":"Вишню прогрейте до кипения, остудите и добавьте к творогу. Подайте орехи и хлеб отдельно.","g":3,"code":"П05","values":[308.49,22.179999999999996,10.273,33.997,4.0600000000000005]}],"values":[1657.8000000000002,141.287,50.562,170.25100000000003,25.619],"produce":853,"score":38.200000000000045},{"w":4,"d":7,"training":false,"meals":[{"name":"Овсяноблин с бананом и какао","items":{"oa":41,"eg":50,"mi":60,"bn":100,"co":6,"yo":150,"oi":4,"su":10},"how":"Овсяную крупу измельчите, смешайте с яйцом, молоком, какао, сахаром и частью размятого банана. Разогрейте сковороду с указанным количеством масла, приготовьте под крышкой с обеих сторон до полной готовности. Подайте с йогуртом и оставшимся бананом. Указанный сахар добавьте в тесто вместе с яйцом и молоком.","g":0,"code":"З03","values":[525.0999999999999,26.35,17,68.57,8.2],"extraSugarInstruction":"Указанный сахар добавьте в тесто вместе с яйцом и молоком."},{"name":"Фузилли с говядиной и томатами","items":{"be":138,"pa":36,"to":180,"on":45,"cr":60,"oi":6},"how":"Отварите фузилли. Мелко нарежьте мясо и овощи. Потушите их с маслом и водой до полной готовности, смешайте с пастой.","g":1,"code":"О03","values":[410.04,35.294999999999995,11.385,42.057,5.685]},{"name":"Омлет с брокколи и творогом","items":{"eg":100,"tv":130,"bc":230,"to":120,"br":32,"oi":4},"how":"Брокколи приготовьте по инструкции на упаковке, затем прогрейте на сковороде с указанным количеством масла и нарезанным томатом. Влейте взбитые яйца и готовьте под крышкой до полной готовности. Подайте с творогом и хлебом.","g":2,"code":"У08","values":[491.24,41.848,22.714,33.434,9.94]},{"name":"Творог с яблоком и орехами","items":{"tv":105,"ap":135,"wa":10},"how":"Нарежьте яблоко и смешайте с творогом. Добавьте орехи.","g":3,"code":"П02","values":[252.15,17.675,12.04,21.575,3.91]}],"values":[1678.53,121.16799999999999,63.138999999999996,165.63599999999997,27.734999999999996],"produce":870,"score":60.5300000000002}]],"food":{"tv":["Творог 5%",935484,[111,15,5,1.5,0],200,1,1],"yo":["Йогурт греческий 2% натуральный",654049,[62.8,7,2,4.2,0],250,1,1],"ke":["Кефир 2,5%",722641,[50,3.1,2.5,4,0],900,1,1],"mi":["Молоко 1,5%",11086,[45,3.2,1.5,4.7,0],1030,1,1],"eg":["Яйцо без скорлупы",1851188,[150,12,11,0.5,0],500,1,1],"oa":["Овсяная крупа плющеная",459037,[350,13,6,60,10],500,1,1],"fl":["Мука пшеничная",135628,[327,10.3,1.1,69,2.7],1000,1,1],"su":["Сахар",47049,[400,0,0,100,0],1000,1,0],"co":["Какао без сахара",201708,[340,25,14,30,25],150,1,1],"br":["Хлеб пшенично-ржаной",2239191,[227,7.4,0.6,47.7,5],400,1,1],"bu":["Гречка",1287079,[340,13,3,66,10],800,1,1],"ri":["Рис бурый",1838181,[334,7,1,71,3.5],800,1,1],"ba":["Перловка",306981,[324,10,1.3,68,15.6],1000,1,1],"pa":["Макароны из твёрдой пшеницы",976666,[359,14,2,69.7,3],450,1,1],"po":["Картофель",2199017,[77,2,0.1,17.5,2.2],0,0.85,0],"ch":["Филе курицы",2142486,[110,22,2.5,0,0],0,1,1],"tu":["Филе индейки без маринада",1660704,[110,23,2,0,0],0,1,1],"be":["Говядина, филе",1467939,[110,20,3,0,0],500,1,1],"fi":["Филе минтая без панировки",1975379,[72,16,1,0,0],600,0.9,1],"ma":["Скумбрия, мякоть",2060777,[205,18.6,13.9,0,0],0,0.6,0],"oi":["Оливковое масло",2146538,[900,0,100,0,0],228,1,1],"wa":["Грецкий орех очищенный",1174783,[654,15.2,65.2,13.7,6.7],100,1,0],"ap":["Яблоко",2199638,[52,0.3,0.2,13.8,2.4],0,0.9,0],"pe":["Груша",55551,[57,0.4,0.1,15.2,3.1],0,0.9,0],"bn":["Банан",93033,[89,1.1,0.3,22.8,2.6],0,0.65,0],"st":["Клубника замороженная без добавок",2100422,[35,0.7,0.2,8.5,2.1],0,1,0],"bl":["Черника замороженная без добавок",1666956,[57,0.7,0.2,9.5,2.4],300,1,1],"ce":["Вишня замороженная без косточки",2100423,[50,1,0.3,12.2,1.6],0,1,0],"ca":["Капуста белокочанная",2199029,[25,1.3,0.1,5.8,2.5],0,0.9,0],"cr":["Морковь",2199108,[41,0.9,0.2,9.6,2.8],0,0.88,0],"bt":["Свёкла",2199070,[43,1.6,0.2,9.6,2.8],0,0.88,0],"pk":["Тыква баттернат",1906979,[45,1,0.1,11.7,2],0,0.7,0],"cu":["Огурец",2332367,[15,0.7,0.1,3.6,0.5],0,0.95,0],"to":["Томат",2332369,[18,0.9,0.2,3.9,1.2],0,0.96,0],"on":["Лук репчатый",2199342,[40,1.1,0.1,9.3,1.7],0,0.9,0],"bc":["Брокколи замороженная без добавок",2063568,[29,3,0.34,4.8,3],0,1,0],"cf":["Цветная капуста замороженная",2063567,[24,2,0.3,4.7,2.3],0,1,0]},"purchases":[[[{"id":135628,"name":"Мука пшеничная","product":"Мука пшеничная Лидская мука М 54-28, премиум, 1 кг","gross":95,"pack":1000,"buy":1000,"usedFromStock":0,"left":905,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":11086,"name":"Молоко 1,5%","product":"Молоко Молочный мир стерилизованное, 1.5%, 1 л","gross":230,"pack":1030,"buy":1030,"usedFromStock":0,"left":570,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":1851188,"name":"Яйцо","product":"Яйца куриные Omegga3 С1","gross":400,"pack":500,"buy":500,"usedFromStock":0,"left":100,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"","needsFreeze":false},{"id":935484,"name":"Творог 5%","product":"Творог Ляховичок 5%, 200 г","gross":323,"pack":200,"buy":400,"usedFromStock":0,"left":182,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":2199638,"name":"Яблоко","product":"Яблоко Лиголь 1 кг","gross":589,"pack":0,"buy":1000,"usedFromStock":0,"left":11,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1–1,2 кг","needsFreeze":false},{"id":1012259,"name":"Подсластитель со стевией","product":"Заменитель сахара Fit Parad со стевией, капли, 30 мл","gross":82,"pack":1,"buy":1,"usedFromStock":0,"left":960,"how":"Запас в шкафу","phase":0,"packageDescription":"1 фл. (30 мл)","needsFreeze":false,"detailNote":"Жидкие капли (0 ккал): хватит на все 4 недели (~16–33 капель в 1-ю неделю). Если готовите на обычном сахаре — возьмите сахарный песок (~82 г на неделю)."},{"id":2146538,"name":"Оливковое масло","product":"Масло оливковое Gusto нерафинированное, 250 мл","gross":110,"pack":228,"buy":228,"usedFromStock":0,"left":100,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2142486,"name":"Филе курицы","product":"Филе цыпленка-бройлера, охлажденное, 1 кг","gross":700,"pack":0,"buy":1000,"usedFromStock":0,"left":0,"how":"Приготовить в течение двух дней или сразу заморозить порциями","phase":0,"packageDescription":"1 упаковка, примерно 1–1,1 кг","needsFreeze":true},{"id":1287079,"name":"Гречка","product":"Крупа гречневая Gusto 800 г","gross":95,"pack":800,"buy":800,"usedFromStock":0,"left":705,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2199029,"name":"Капуста белокочанная","product":"Капуста белокочанная, 1 кг","gross":512,"pack":0,"buy":2400,"usedFromStock":0,"left":38,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 2,4–2,6 кг","needsFreeze":false},{"id":2199108,"name":"Морковь","product":"Морковь, 1 кг","gross":472,"pack":0,"buy":1200,"usedFromStock":0,"left":28,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,2–1,3 кг","needsFreeze":false},{"id":2239191,"name":"Хлеб пшенично-ржаной","product":"Хлеб Вясковы нарезанный, 400 г","gross":164,"pack":400,"buy":400,"usedFromStock":0,"left":183,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"","needsFreeze":false},{"id":1975379,"name":"Филе минтая без панировки","product":"Минтай филе без кожи, замороженное, 600 г","gross":358,"pack":600,"buy":600,"usedFromStock":0,"left":242,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2199017,"name":"Картофель","product":"Картофель 1 кг","gross":436,"pack":0,"buy":2500,"usedFromStock":0,"left":14,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 2,5–2,6 кг","needsFreeze":false},{"id":2063567,"name":"Цветная капуста замороженная","product":"Капуста цветная замороженная, 1 кг","gross":400,"pack":0,"buy":1000,"usedFromStock":0,"left":0,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 1–1,1 кг","needsFreeze":true},{"id":654049,"name":"Йогурт греческий 2% натуральный","product":"Йогурт греческий Teos 2%, 250 г","gross":330,"pack":250,"buy":500,"usedFromStock":0,"left":70,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":2332367,"name":"Огурец","product":"Огурец гладкий 1 кг","gross":95,"pack":0,"buy":900,"usedFromStock":0,"left":18,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,9–1 кг","needsFreeze":false},{"id":459037,"name":"Овсяная крупа плющеная","product":"Крупа овсяная Империя злаков плющеная, 500 г","gross":135,"pack":500,"buy":500,"usedFromStock":0,"left":365,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":1174783,"name":"Грецкий орех очищенный","product":"Грецкий орех Gold Food очищенный, 100 г","gross":83,"pack":100,"buy":100,"usedFromStock":0,"left":17,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":1660704,"name":"Филе индейки без маринада","product":"Филе индейки замороженное, 1 кг","gross":550,"pack":0,"buy":1200,"usedFromStock":0,"left":0,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 1,2–1,4 кг","needsFreeze":true},{"id":1838181,"name":"Рис бурый","product":"Рис Эколайн бурый, 800 г","gross":36,"pack":800,"buy":800,"usedFromStock":0,"left":764,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2063568,"name":"Брокколи замороженная без добавок","product":"Капуста брокколи замороженная, 1 кг","gross":620,"pack":0,"buy":1000,"usedFromStock":0,"left":30,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 1–1,1 кг","needsFreeze":true},{"id":722641,"name":"Кефир 2,5%","product":"Кефир Славянские традиции 2.5%, 0.9 кг","gross":450,"pack":900,"buy":900,"usedFromStock":0,"left":375,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":93033,"name":"Банан","product":"Банан, 1 кг","gross":145,"pack":0,"buy":1000,"usedFromStock":0,"left":47,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 1–1,2 кг","needsFreeze":false},{"id":2100423,"name":"Вишня замороженная без косточки","product":"Вишня без косточки, замороженная, 1 кг","gross":110,"pack":0,"buy":900,"usedFromStock":0,"left":40,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 0,9–1 кг","needsFreeze":true},{"id":1467939,"name":"Говядина, филе","product":"Вырезка из говядины Филе-медальон охлажденная, 500 г","gross":138,"pack":500,"buy":500,"usedFromStock":0,"left":362,"how":"Разделить на порции и заморозить то, что не понадобится в ближайшие дни","phase":0,"packageDescription":"","needsFreeze":true},{"id":976666,"name":"Макароны из твёрдой пшеницы","product":"Макаронные изделия Barilla фузилли, 450 г","gross":98,"pack":450,"buy":450,"usedFromStock":0,"left":352,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2332369,"name":"Томат","product":"Томат сливка 1 кг","gross":188,"pack":0,"buy":700,"usedFromStock":0,"left":25,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,7–0,8 кг","needsFreeze":false},{"id":2199342,"name":"Лук репчатый","product":"Лук репчатый, 1 кг","gross":100,"pack":0,"buy":1100,"usedFromStock":0,"left":0,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,1–1,3 кг","needsFreeze":false},{"id":55551,"name":"Груша","product":"Груша Конференция 45+, 1 кг","gross":150,"pack":0,"buy":500,"usedFromStock":0,"left":6,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,5–0,7 кг","needsFreeze":false},{"id":201708,"name":"Какао без сахара","product":"Какао-порошок Коммунарка 99.98 %, 150 г","gross":13,"pack":150,"buy":150,"usedFromStock":0,"left":137,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":306981,"name":"Перловка","product":"Крупа перловая Столичная мельница 1000 г","gross":105,"pack":1000,"buy":1000,"usedFromStock":0,"left":895,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":1906979,"name":"Тыква баттернат","product":"Тыква Баттерфляй 1 кг","gross":558,"pack":0,"buy":1300,"usedFromStock":0,"left":42,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,3–1,5 кг","needsFreeze":false},{"id":2199070,"name":"Свёкла","product":"Свекла, 1 кг","gross":381,"pack":0,"buy":1200,"usedFromStock":0,"left":19,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,2–1,3 кг","needsFreeze":false},{"id":1666956,"name":"Черника замороженная без добавок","product":"Черника Марьино замороженная, 300 г","gross":171,"pack":300,"buy":300,"usedFromStock":0,"left":129,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2060777,"name":"Скумбрия, мякоть","product":"Скумбрия тихоокеанская с головой, неразделанная, замороженная, 1 кг","gross":200,"pack":0,"buy":1000,"usedFromStock":0,"left":0,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 1–1,2 кг","needsFreeze":true},{"id":2100422,"name":"Клубника замороженная без добавок","product":"Клубника замороженная, 1 кг","gross":131,"pack":0,"buy":900,"usedFromStock":0,"left":19,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 0,9–1 кг","needsFreeze":true}],[{"id":935484,"name":"Творог 5%","product":"Творог Ляховичок 5%, 200 г","gross":495,"pack":200,"buy":600,"usedFromStock":77,"left":182,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":55551,"name":"Груша","product":"Груша Конференция 45+, 1 кг","gross":444,"pack":0,"buy":500,"usedFromStock":350,"left":6,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"1 упаковка, примерно 0,5–0,7 кг","needsFreeze":false},{"id":654049,"name":"Йогурт греческий 2% натуральный","product":"Йогурт греческий Teos 2%, 250 г","gross":1100,"pack":250,"buy":1000,"usedFromStock":170,"left":70,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":11086,"name":"Молоко 1,5%","product":"Молоко Молочный мир стерилизованное, 1.5%, 1 л","gross":230,"pack":1030,"buy":0,"usedFromStock":230,"left":570,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":2332369,"name":"Томат","product":"Томат сливка 1 кг","gross":537,"pack":0,"buy":700,"usedFromStock":512,"left":25,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"1 упаковка, примерно 0,7–0,8 кг","needsFreeze":false},{"id":2332367,"name":"Огурец","product":"Огурец гладкий 1 кг","gross":137,"pack":0,"buy":0,"usedFromStock":137,"left":18,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":2239191,"name":"Хлеб пшенично-ржаной","product":"Хлеб Вясковы нарезанный, 400 г","gross":53,"pack":400,"buy":0,"usedFromStock":53,"left":183,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":722641,"name":"Кефир 2,5%","product":"Кефир Славянские традиции 2.5%, 0.9 кг","gross":75,"pack":900,"buy":0,"usedFromStock":75,"left":375,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":93033,"name":"Банан","product":"Банан, 1 кг","gross":308,"pack":0,"buy":0,"usedFromStock":308,"left":47,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false}]],[[{"id":135628,"name":"Мука пшеничная","product":"Мука пшеничная Лидская мука М 54-28, премиум, 1 кг","gross":94,"pack":1000,"buy":0,"usedFromStock":94,"left":811,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":11086,"name":"Молоко 1,5%","product":"Молоко Молочный мир стерилизованное, 1.5%, 1 л","gross":160,"pack":1030,"buy":1030,"usedFromStock":0,"left":630,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":1851188,"name":"Яйцо","product":"Яйца куриные Omegga3 С1","gross":350,"pack":500,"buy":500,"usedFromStock":0,"left":150,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"","needsFreeze":false},{"id":935484,"name":"Творог 5%","product":"Творог Ляховичок 5%, 200 г","gross":601,"pack":200,"buy":800,"usedFromStock":0,"left":134,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":1666956,"name":"Черника замороженная без добавок","product":"Черника Марьино замороженная, 300 г","gross":181,"pack":300,"buy":300,"usedFromStock":129,"left":248,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":1012259,"name":"Подсластитель со стевией","product":"Заменитель сахара Fit Parad со стевией, капли, 30 мл","gross":80,"pack":1,"buy":0,"usedFromStock":0,"left":923,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false,"detailNote":"Хватит флакона с 1-й недели (на эту неделю нужно ~16–32 капель вместо 80 г сахара)."},{"id":2146538,"name":"Оливковое масло","product":"Масло оливковое Gusto нерафинированное, 250 мл","gross":107,"pack":228,"buy":0,"usedFromStock":107,"left":204,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":1660704,"name":"Филе индейки без маринада","product":"Филе индейки замороженное, 1 кг","gross":550,"pack":0,"buy":0,"usedFromStock":550,"left":0,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2199017,"name":"Картофель","product":"Картофель 1 кг","gross":565,"pack":0,"buy":2500,"usedFromStock":0,"left":35,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 2,5–2,6 кг","needsFreeze":false},{"id":2199108,"name":"Морковь","product":"Морковь, 1 кг","gross":421,"pack":0,"buy":1200,"usedFromStock":0,"left":29,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,2–1,3 кг","needsFreeze":false},{"id":2199029,"name":"Капуста белокочанная","product":"Капуста белокочанная, 1 кг","gross":500,"pack":0,"buy":2400,"usedFromStock":0,"left":0,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 2,4–2,6 кг","needsFreeze":false},{"id":2199342,"name":"Лук репчатый","product":"Лук репчатый, 1 кг","gross":245,"pack":0,"buy":1100,"usedFromStock":0,"left":5,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,1–1,3 кг","needsFreeze":false},{"id":2239191,"name":"Хлеб пшенично-ржаной","product":"Хлеб Вясковы нарезанный, 400 г","gross":127,"pack":400,"buy":400,"usedFromStock":0,"left":149,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"","needsFreeze":false},{"id":1467939,"name":"Говядина, филе","product":"Вырезка из говядины Филе-медальон охлажденная, 500 г","gross":258,"pack":500,"buy":0,"usedFromStock":258,"left":104,"how":"Разделить на порции и заморозить то, что не понадобится в ближайшие дни","phase":0,"packageDescription":"","needsFreeze":true},{"id":306981,"name":"Перловка","product":"Крупа перловая Столичная мельница 1000 г","gross":101,"pack":1000,"buy":0,"usedFromStock":101,"left":794,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2332367,"name":"Огурец","product":"Огурец гладкий 1 кг","gross":127,"pack":0,"buy":900,"usedFromStock":0,"left":46,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,9–1 кг","needsFreeze":false},{"id":654049,"name":"Йогурт греческий 2% натуральный","product":"Йогурт греческий Teos 2%, 250 г","gross":310,"pack":250,"buy":500,"usedFromStock":0,"left":170,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":2100422,"name":"Клубника замороженная без добавок","product":"Клубника замороженная, 1 кг","gross":241,"pack":0,"buy":0,"usedFromStock":241,"left":28,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":1174783,"name":"Грецкий орех очищенный","product":"Грецкий орех Gold Food очищенный, 100 г","gross":69,"pack":100,"buy":100,"usedFromStock":17,"left":48,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":93033,"name":"Банан","product":"Банан, 1 кг","gross":170,"pack":0,"buy":1000,"usedFromStock":0,"left":43,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 1–1,2 кг","needsFreeze":false},{"id":1975379,"name":"Филе минтая без панировки","product":"Минтай филе без кожи, замороженное, 600 г","gross":358,"pack":600,"buy":600,"usedFromStock":242,"left":484,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":1838181,"name":"Рис бурый","product":"Рис Эколайн бурый, 800 г","gross":36,"pack":800,"buy":0,"usedFromStock":36,"left":728,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2063568,"name":"Брокколи замороженная без добавок","product":"Капуста брокколи замороженная, 1 кг","gross":720,"pack":0,"buy":1000,"usedFromStock":380,"left":10,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 1–1,1 кг","needsFreeze":true},{"id":2142486,"name":"Филе курицы","product":"Филе цыпленка-бройлера, охлажденное, 1 кг","gross":600,"pack":0,"buy":1000,"usedFromStock":300,"left":0,"how":"Приготовить в течение двух дней или сразу заморозить порциями","phase":0,"packageDescription":"1 упаковка, примерно 1–1,1 кг","needsFreeze":true},{"id":1287079,"name":"Гречка","product":"Крупа гречневая Gusto 800 г","gross":131,"pack":800,"buy":0,"usedFromStock":131,"left":574,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":1906979,"name":"Тыква баттернат","product":"Тыква Баттерфляй 1 кг","gross":1429,"pack":0,"buy":2600,"usedFromStock":0,"left":21,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"2 упаковки, примерно 1,3–1,5 кг","needsFreeze":false},{"id":2332369,"name":"Томат","product":"Томат сливка 1 кг","gross":136,"pack":0,"buy":700,"usedFromStock":0,"left":36,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,7–0,8 кг","needsFreeze":false},{"id":2100423,"name":"Вишня замороженная без косточки","product":"Вишня без косточки, замороженная, 1 кг","gross":343,"pack":0,"buy":0,"usedFromStock":343,"left":47,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2199070,"name":"Свёкла","product":"Свекла, 1 кг","gross":171,"pack":0,"buy":1200,"usedFromStock":0,"left":29,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,2–1,3 кг","needsFreeze":false},{"id":2060777,"name":"Скумбрия, мякоть","product":"Скумбрия тихоокеанская с головой, неразделанная, замороженная, 1 кг","gross":380,"pack":0,"buy":0,"usedFromStock":380,"left":20,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2199638,"name":"Яблоко","product":"Яблоко Лиголь 1 кг","gross":317,"pack":0,"buy":1000,"usedFromStock":0,"left":33,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1–1,2 кг","needsFreeze":false},{"id":459037,"name":"Овсяная крупа плющеная","product":"Крупа овсяная Империя злаков плющеная, 500 г","gross":113,"pack":500,"buy":0,"usedFromStock":113,"left":252,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":976666,"name":"Макароны из твёрдой пшеницы","product":"Макаронные изделия Barilla фузилли, 450 г","gross":36,"pack":450,"buy":0,"usedFromStock":36,"left":316,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2063567,"name":"Цветная капуста замороженная","product":"Капуста цветная замороженная, 1 кг","gross":200,"pack":0,"buy":0,"usedFromStock":200,"left":0,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":201708,"name":"Какао без сахара","product":"Какао-порошок Коммунарка 99.98 %, 150 г","gross":6,"pack":150,"buy":0,"usedFromStock":6,"left":131,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false}],[{"id":935484,"name":"Творог 5%","product":"Творог Ляховичок 5%, 200 г","gross":265,"pack":200,"buy":200,"usedFromStock":199,"left":134,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":11086,"name":"Молоко 1,5%","product":"Молоко Молочный мир стерилизованное, 1.5%, 1 л","gross":240,"pack":1030,"buy":0,"usedFromStock":240,"left":630,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":654049,"name":"Йогурт греческий 2% натуральный","product":"Йогурт греческий Teos 2%, 250 г","gross":1020,"pack":250,"buy":1000,"usedFromStock":190,"left":170,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":722641,"name":"Кефир 2,5%","product":"Кефир Славянские традиции 2.5%, 0.9 кг","gross":450,"pack":900,"buy":900,"usedFromStock":0,"left":450,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":55551,"name":"Груша","product":"Груша Конференция 45+, 1 кг","gross":288,"pack":0,"buy":500,"usedFromStock":0,"left":12,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"1 упаковка, примерно 0,5–0,7 кг","needsFreeze":false},{"id":2239191,"name":"Хлеб пшенично-ржаной","product":"Хлеб Вясковы нарезанный, 400 г","gross":124,"pack":400,"buy":0,"usedFromStock":124,"left":149,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":93033,"name":"Банан","product":"Банан, 1 кг","gross":437,"pack":0,"buy":0,"usedFromStock":437,"left":43,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":2332369,"name":"Томат","product":"Томат сливка 1 кг","gross":178,"pack":0,"buy":0,"usedFromStock":178,"left":36,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":2332367,"name":"Огурец","product":"Огурец гладкий 1 кг","gross":127,"pack":0,"buy":0,"usedFromStock":127,"left":46,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false}]],[[{"id":935484,"name":"Творог 5%","product":"Творог Ляховичок 5%, 200 г","gross":369,"pack":200,"buy":400,"usedFromStock":0,"left":71,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":1851188,"name":"Яйцо","product":"Яйца куриные Omegga3 С1","gross":400,"pack":500,"buy":500,"usedFromStock":0,"left":100,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"","needsFreeze":false},{"id":135628,"name":"Мука пшеничная","product":"Мука пшеничная Лидская мука М 54-28, премиум, 1 кг","gross":83,"pack":1000,"buy":0,"usedFromStock":83,"left":728,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":201708,"name":"Какао без сахара","product":"Какао-порошок Коммунарка 99.98 %, 150 г","gross":13,"pack":150,"buy":0,"usedFromStock":13,"left":118,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":55551,"name":"Груша","product":"Груша Конференция 45+, 1 кг","gross":306,"pack":0,"buy":500,"usedFromStock":0,"left":6,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,5–0,7 кг","needsFreeze":false},{"id":654049,"name":"Йогурт греческий 2% натуральный","product":"Йогурт греческий Teos 2%, 250 г","gross":731,"pack":250,"buy":750,"usedFromStock":0,"left":190,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":1012259,"name":"Подсластитель со стевией","product":"Заменитель сахара Fit Parad со стевией, капли, 30 мл","gross":84,"pack":1,"buy":0,"usedFromStock":0,"left":875,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false,"detailNote":"Хватит флакона с 1-й недели (на эту неделю нужно ~17–34 капель вместо 84 г сахара)."},{"id":2146538,"name":"Оливковое масло","product":"Масло оливковое Gusto нерафинированное, 250 мл","gross":106,"pack":228,"buy":228,"usedFromStock":11,"left":82,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2142486,"name":"Филе курицы","product":"Филе цыпленка-бройлера, охлажденное, 1 кг","gross":500,"pack":0,"buy":0,"usedFromStock":500,"left":0,"how":"Приготовить в течение двух дней или сразу заморозить порциями","phase":0,"packageDescription":"","needsFreeze":true},{"id":976666,"name":"Макароны из твёрдой пшеницы","product":"Макаронные изделия Barilla фузилли, 450 г","gross":72,"pack":450,"buy":0,"usedFromStock":72,"left":244,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2063567,"name":"Цветная капуста замороженная","product":"Капуста цветная замороженная, 1 кг","gross":790,"pack":0,"buy":1000,"usedFromStock":400,"left":10,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 1–1,1 кг","needsFreeze":true},{"id":2332369,"name":"Томат","product":"Томат сливка 1 кг","gross":308,"pack":0,"buy":700,"usedFromStock":0,"left":17,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,7–0,8 кг","needsFreeze":false},{"id":1975379,"name":"Филе минтая без панировки","product":"Минтай филе без кожи, замороженное, 600 г","gross":373,"pack":600,"buy":0,"usedFromStock":373,"left":111,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":306981,"name":"Перловка","product":"Крупа перловая Столичная мельница 1000 г","gross":58,"pack":1000,"buy":0,"usedFromStock":58,"left":736,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2199070,"name":"Свёкла","product":"Свекла, 1 кг","gross":381,"pack":0,"buy":1200,"usedFromStock":0,"left":19,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,2–1,3 кг","needsFreeze":false},{"id":93033,"name":"Банан","product":"Банан, 1 кг","gross":139,"pack":0,"buy":1000,"usedFromStock":0,"left":16,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 1–1,2 кг","needsFreeze":false},{"id":1666956,"name":"Черника замороженная без добавок","product":"Черника Марьино замороженная, 300 г","gross":281,"pack":300,"buy":300,"usedFromStock":248,"left":267,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":1174783,"name":"Грецкий орех очищенный","product":"Грецкий орех Gold Food очищенный, 100 г","gross":72,"pack":100,"buy":100,"usedFromStock":48,"left":76,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":459037,"name":"Овсяная крупа плющеная","product":"Крупа овсяная Империя злаков плющеная, 500 г","gross":162,"pack":500,"buy":0,"usedFromStock":162,"left":90,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":11086,"name":"Молоко 1,5%","product":"Молоко Молочный мир стерилизованное, 1.5%, 1 л","gross":230,"pack":1030,"buy":1030,"usedFromStock":0,"left":640,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":1287079,"name":"Гречка","product":"Крупа гречневая Gusto 800 г","gross":65,"pack":800,"buy":0,"usedFromStock":65,"left":509,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":1838181,"name":"Рис бурый","product":"Рис Эколайн бурый, 800 г","gross":88,"pack":800,"buy":0,"usedFromStock":88,"left":640,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2332367,"name":"Огурец","product":"Огурец гладкий 1 кг","gross":200,"pack":0,"buy":900,"usedFromStock":0,"left":36,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,9–1 кг","needsFreeze":false},{"id":2239191,"name":"Хлеб пшенично-ржаной","product":"Хлеб Вясковы нарезанный, 400 г","gross":77,"pack":400,"buy":400,"usedFromStock":0,"left":229,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"","needsFreeze":false},{"id":2199638,"name":"Яблоко","product":"Яблоко Лиголь 1 кг","gross":450,"pack":0,"buy":1000,"usedFromStock":0,"left":0,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1–1,2 кг","needsFreeze":false},{"id":722641,"name":"Кефир 2,5%","product":"Кефир Славянские традиции 2.5%, 0.9 кг","gross":75,"pack":900,"buy":900,"usedFromStock":0,"left":600,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":1467939,"name":"Говядина, филе","product":"Вырезка из говядины Филе-медальон охлажденная, 500 г","gross":263,"pack":500,"buy":500,"usedFromStock":104,"left":341,"how":"Разделить на порции и заморозить то, что не понадобится в ближайшие дни","phase":0,"packageDescription":"","needsFreeze":true},{"id":2199342,"name":"Лук репчатый","product":"Лук репчатый, 1 кг","gross":150,"pack":0,"buy":1100,"usedFromStock":0,"left":0,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,1–1,3 кг","needsFreeze":false},{"id":2199108,"name":"Морковь","product":"Морковь, 1 кг","gross":665,"pack":0,"buy":1200,"usedFromStock":0,"left":35,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,2–1,3 кг","needsFreeze":false},{"id":1660704,"name":"Филе индейки без маринада","product":"Филе индейки замороженное, 1 кг","gross":550,"pack":0,"buy":1200,"usedFromStock":100,"left":0,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 1,2–1,4 кг","needsFreeze":true},{"id":2199017,"name":"Картофель","product":"Картофель 1 кг","gross":605,"pack":0,"buy":2500,"usedFromStock":0,"left":45,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 2,5–2,6 кг","needsFreeze":false},{"id":1906979,"name":"Тыква баттернат","product":"Тыква Баттерфляй 1 кг","gross":258,"pack":0,"buy":1300,"usedFromStock":0,"left":42,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,3–1,5 кг","needsFreeze":false},{"id":2063568,"name":"Брокколи замороженная без добавок","product":"Капуста брокколи замороженная, 1 кг","gross":550,"pack":0,"buy":0,"usedFromStock":550,"left":10,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2100423,"name":"Вишня замороженная без косточки","product":"Вишня без косточки, замороженная, 1 кг","gross":233,"pack":0,"buy":0,"usedFromStock":233,"left":14,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2060777,"name":"Скумбрия, мякоть","product":"Скумбрия тихоокеанская с головой, неразделанная, замороженная, 1 кг","gross":380,"pack":0,"buy":0,"usedFromStock":380,"left":40,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2100422,"name":"Клубника замороженная без добавок","product":"Клубника замороженная, 1 кг","gross":241,"pack":0,"buy":0,"usedFromStock":241,"left":37,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2199029,"name":"Капуста белокочанная","product":"Капуста белокочанная, 1 кг","gross":512,"pack":0,"buy":2400,"usedFromStock":0,"left":38,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 2,4–2,6 кг","needsFreeze":false}],[{"id":935484,"name":"Творог 5%","product":"Творог Ляховичок 5%, 200 г","gross":760,"pack":200,"buy":800,"usedFromStock":31,"left":71,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":654049,"name":"Йогурт греческий 2% натуральный","product":"Йогурт греческий Teos 2%, 250 г","gross":579,"pack":250,"buy":750,"usedFromStock":19,"left":190,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":722641,"name":"Кефир 2,5%","product":"Кефир Славянские традиции 2.5%, 0.9 кг","gross":225,"pack":900,"buy":0,"usedFromStock":225,"left":600,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":93033,"name":"Банан","product":"Банан, 1 кг","gross":145,"pack":0,"buy":0,"usedFromStock":145,"left":16,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":2332369,"name":"Томат","product":"Томат сливка 1 кг","gross":125,"pack":0,"buy":0,"usedFromStock":125,"left":17,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":2239191,"name":"Хлеб пшенично-ржаной","product":"Хлеб Вясковы нарезанный, 400 г","gross":94,"pack":400,"buy":0,"usedFromStock":94,"left":229,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":11086,"name":"Молоко 1,5%","product":"Молоко Молочный мир стерилизованное, 1.5%, 1 л","gross":160,"pack":1030,"buy":0,"usedFromStock":160,"left":640,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":2332367,"name":"Огурец","product":"Огурец гладкий 1 кг","gross":264,"pack":0,"buy":0,"usedFromStock":264,"left":36,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":55551,"name":"Груша","product":"Груша Конференция 45+, 1 кг","gross":138,"pack":0,"buy":0,"usedFromStock":138,"left":6,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false}]],[[{"id":459037,"name":"Овсяная крупа плющеная","product":"Крупа овсяная Империя злаков плющеная, 500 г","gross":121,"pack":500,"buy":500,"usedFromStock":90,"left":459,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":935484,"name":"Творог 5%","product":"Творог Ляховичок 5%, 200 г","gross":130,"pack":200,"buy":200,"usedFromStock":0,"left":176,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":93033,"name":"Банан","product":"Банан, 1 кг","gross":293,"pack":0,"buy":1000,"usedFromStock":0,"left":37,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 1–1,2 кг","needsFreeze":false},{"id":654049,"name":"Йогурт греческий 2% натуральный","product":"Йогурт греческий Teos 2%, 250 г","gross":1031,"pack":250,"buy":1250,"usedFromStock":0,"left":185,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":201708,"name":"Какао без сахара","product":"Какао-порошок Коммунарка 99.98 %, 150 г","gross":17,"pack":150,"buy":0,"usedFromStock":17,"left":106,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":1012259,"name":"Подсластитель со стевией","product":"Заменитель сахара Fit Parad со стевией, капли, 30 мл","gross":80,"pack":1,"buy":0,"usedFromStock":0,"left":839,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false,"detailNote":"Хватит флакона с 1-й недели (на эту неделю нужно ~16–32 капель вместо 80 г сахара)."},{"id":1174783,"name":"Грецкий орех очищенный","product":"Грецкий орех Gold Food очищенный, 100 г","gross":68,"pack":100,"buy":0,"usedFromStock":68,"left":6,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":1660704,"name":"Филе индейки без маринада","product":"Филе индейки замороженное, 1 кг","gross":400,"pack":0,"buy":0,"usedFromStock":400,"left":0,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":306981,"name":"Перловка","product":"Крупа перловая Столичная мельница 1000 г","gross":101,"pack":1000,"buy":0,"usedFromStock":101,"left":635,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2199108,"name":"Морковь","product":"Морковь, 1 кг","gross":347,"pack":0,"buy":1200,"usedFromStock":0,"left":3,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,2–1,3 кг","needsFreeze":false},{"id":2199029,"name":"Капуста белокочанная","product":"Капуста белокочанная, 1 кг","gross":334,"pack":0,"buy":2400,"usedFromStock":0,"left":16,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 2,4–2,6 кг","needsFreeze":false},{"id":2146538,"name":"Оливковое масло","product":"Масло оливковое Gusto нерафинированное, 250 мл","gross":114,"pack":228,"buy":0,"usedFromStock":114,"left":175,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":976666,"name":"Макароны из твёрдой пшеницы","product":"Макаронные изделия Barilla фузилли, 450 г","gross":98,"pack":450,"buy":0,"usedFromStock":98,"left":146,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2332369,"name":"Томат","product":"Томат сливка 1 кг","gross":157,"pack":0,"buy":700,"usedFromStock":0,"left":18,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,7–0,8 кг","needsFreeze":false},{"id":2332367,"name":"Огурец","product":"Огурец гладкий 1 кг","gross":137,"pack":0,"buy":900,"usedFromStock":0,"left":23,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,9–1 кг","needsFreeze":false},{"id":1666956,"name":"Черника замороженная без добавок","product":"Черника Марьино замороженная, 300 г","gross":71,"pack":300,"buy":0,"usedFromStock":71,"left":196,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2239191,"name":"Хлеб пшенично-ржаной","product":"Хлеб Вясковы нарезанный, 400 г","gross":126,"pack":400,"buy":400,"usedFromStock":0,"left":121,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"","needsFreeze":false},{"id":1851188,"name":"Яйцо","product":"Яйца куриные Omegga3 С1","gross":400,"pack":500,"buy":500,"usedFromStock":0,"left":50,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"","needsFreeze":false},{"id":11086,"name":"Молоко 1,5%","product":"Молоко Молочный мир стерилизованное, 1.5%, 1 л","gross":60,"pack":1030,"buy":1030,"usedFromStock":0,"left":740,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":2100423,"name":"Вишня замороженная без косточки","product":"Вишня без косточки, замороженная, 1 кг","gross":213,"pack":0,"buy":0,"usedFromStock":213,"left":41,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":1467939,"name":"Говядина, филе","product":"Вырезка из говядины Филе-медальон охлажденная, 500 г","gross":396,"pack":500,"buy":500,"usedFromStock":341,"left":445,"how":"Разделить на порции и заморозить то, что не понадобится в ближайшие дни","phase":0,"packageDescription":"","needsFreeze":true},{"id":1287079,"name":"Гречка","product":"Крупа гречневая Gusto 800 г","gross":66,"pack":800,"buy":0,"usedFromStock":66,"left":443,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2199070,"name":"Свёкла","product":"Свекла, 1 кг","gross":171,"pack":0,"buy":1200,"usedFromStock":0,"left":29,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,2–1,3 кг","needsFreeze":false},{"id":2199342,"name":"Лук репчатый","product":"Лук репчатый, 1 кг","gross":200,"pack":0,"buy":1100,"usedFromStock":0,"left":0,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,1–1,3 кг","needsFreeze":false},{"id":1975379,"name":"Филе минтая без панировки","product":"Минтай филе без кожи, замороженное, 600 г","gross":358,"pack":600,"buy":600,"usedFromStock":111,"left":353,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":2199017,"name":"Картофель","product":"Картофель 1 кг","gross":452,"pack":0,"buy":2500,"usedFromStock":0,"left":48,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 2,5–2,6 кг","needsFreeze":false},{"id":2063567,"name":"Цветная капуста замороженная","product":"Капуста цветная замороженная, 1 кг","gross":410,"pack":0,"buy":0,"usedFromStock":410,"left":0,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":722641,"name":"Кефир 2,5%","product":"Кефир Славянские традиции 2.5%, 0.9 кг","gross":300,"pack":900,"buy":900,"usedFromStock":0,"left":600,"how":"Сверить срок годности и хранение после вскрытия","phase":0,"packageDescription":"","needsFreeze":false},{"id":55551,"name":"Груша","product":"Груша Конференция 45+, 1 кг","gross":312,"pack":0,"buy":500,"usedFromStock":0,"left":5,"how":"Свежее на выбранные дни","phase":0,"packageDescription":"1 упаковка, примерно 0,5–0,7 кг","needsFreeze":false},{"id":1906979,"name":"Тыква баттернат","product":"Тыква Баттерфляй 1 кг","gross":529,"pack":0,"buy":1300,"usedFromStock":0,"left":42,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1,3–1,5 кг","needsFreeze":false},{"id":2142486,"name":"Филе курицы","product":"Филе цыпленка-бройлера, охлажденное, 1 кг","gross":600,"pack":0,"buy":1000,"usedFromStock":200,"left":0,"how":"Приготовить в течение двух дней или сразу заморозить порциями","phase":0,"packageDescription":"1 упаковка, примерно 1–1,1 кг","needsFreeze":true},{"id":2063568,"name":"Брокколи замороженная без добавок","product":"Капуста брокколи замороженная, 1 кг","gross":650,"pack":0,"buy":1000,"usedFromStock":110,"left":10,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 1–1,1 кг","needsFreeze":true},{"id":2100422,"name":"Клубника замороженная без добавок","product":"Клубника замороженная, 1 кг","gross":131,"pack":0,"buy":0,"usedFromStock":131,"left":6,"how":"Хранить в морозилке","phase":0,"packageDescription":"","needsFreeze":true},{"id":135628,"name":"Мука пшеничная","product":"Мука пшеничная Лидская мука М 54-28, премиум, 1 кг","gross":95,"pack":1000,"buy":0,"usedFromStock":95,"left":633,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2199638,"name":"Яблоко","product":"Яблоко Лиголь 1 кг","gross":423,"pack":0,"buy":1000,"usedFromStock":0,"left":27,"how":"Количество рассчитано на неделю","phase":0,"packageDescription":"1 упаковка, примерно 1–1,2 кг","needsFreeze":false},{"id":1838181,"name":"Рис бурый","product":"Рис Эколайн бурый, 800 г","gross":62,"pack":800,"buy":0,"usedFromStock":62,"left":578,"how":"Запас в шкафу","phase":0,"packageDescription":"","needsFreeze":false},{"id":2060777,"name":"Скумбрия, мякоть","product":"Скумбрия тихоокеанская с головой, неразделанная, замороженная, 1 кг","gross":194,"pack":0,"buy":1000,"usedFromStock":40,"left":46,"how":"Хранить в морозилке","phase":0,"packageDescription":"1 упаковка, примерно 1–1,2 кг","needsFreeze":true}],[{"id":11086,"name":"Молоко 1,5%","product":"Молоко Молочный мир стерилизованное, 1.5%, 1 л","gross":230,"pack":1030,"buy":0,"usedFromStock":230,"left":740,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":935484,"name":"Творог 5%","product":"Творог Ляховичок 5%, 200 г","gross":824,"pack":200,"buy":800,"usedFromStock":70,"left":176,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":2239191,"name":"Хлеб пшенично-ржаной","product":"Хлеб Вясковы нарезанный, 400 г","gross":153,"pack":400,"buy":0,"usedFromStock":153,"left":121,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":2332367,"name":"Огурец","product":"Огурец гладкий 1 кг","gross":590,"pack":0,"buy":0,"usedFromStock":590,"left":23,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":93033,"name":"Банан","product":"Банан, 1 кг","gross":324,"pack":0,"buy":0,"usedFromStock":324,"left":37,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"","needsFreeze":false},{"id":2332369,"name":"Томат","product":"Томат сливка 1 кг","gross":625,"pack":0,"buy":700,"usedFromStock":543,"left":18,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"1 упаковка, примерно 0,7–0,8 кг","needsFreeze":false},{"id":654049,"name":"Йогурт греческий 2% натуральный","product":"Йогурт греческий Teos 2%, 250 г","gross":454,"pack":250,"buy":250,"usedFromStock":219,"left":185,"how":"Сверить срок годности и хранение после вскрытия","phase":1,"packageDescription":"","needsFreeze":false},{"id":55551,"name":"Груша","product":"Груша Конференция 45+, 1 кг","gross":283,"pack":0,"buy":500,"usedFromStock":188,"left":5,"how":"Свежее на выбранные дни","phase":1,"packageDescription":"1 упаковка, примерно 0,5–0,7 кг","needsFreeze":false}]]]};
+const names=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const shortNames=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const labels=['Завтрак','Обед','Ужин','Перекус'];
+const round=n=>Math.round(n);
+const number=n=>new Intl.NumberFormat('ru',{maximumFractionDigits:1}).format(n);
+const kcal=v=>round(v[0])+' ккал · Б '+number(v[1])+' г · Ж '+number(v[2])+' г · У '+number(v[3])+' г';
+const swapGroups=[
+  {keys:['bl','st','ce'],mode:'1:1'},
+  {keys:['ch','tu','be'],mode:'1:1'},
+  {keys:['bu','ri','ba','pa'],mode:'1:1'},
+  {keys:['ap','pe'],mode:'1:1'},
+  {keys:['cu','to'],mode:'1:1'},
+  {keys:['bc','cf','ca','pk','cr','bt'],mode:'1:1'},
+  {keys:['ke','yo'],mode:'1:1'}
+];
+function getSwapCandidates(meal,key,q){
+  if(key==='bn'&&meal.code==='З07')return [];
+  const res=[];const seen=new Set([key]);
+  const add=(other,weight)=>{
+    if(seen.has(other)||meal.items[other]!==undefined)return;
+    seen.add(other);res.push({key:other,weight:Math.max(5,Math.round(weight))});
+  };
+  for(const grp of swapGroups){
+    if(grp.keys.includes(key))grp.keys.forEach(o=>add(o,q));
+  }
+  if(['ch','tu','be'].includes(key))add('fi',q*plan.food[key][2][0]/plan.food.fi[2][0]);
+  if(key==='fi'){['ch','tu','be'].forEach(o=>add(o,q*plan.food.fi[2][0]/plan.food[o][2][0]));add('ma',q);}
+  if(key==='ma'){add('fi',q);add('ch',q);add('tu',q);}
+  if((key==='ap'||key==='pe')&&meal.code!=='З05')add('bn',q*plan.food[key][2][0]/plan.food.bn[2][0]);
+  if(key==='bn'){add('ap',q*plan.food.bn[2][0]/plan.food.ap[2][0]);add('pe',q*plan.food.bn[2][0]/plan.food.pe[2][0]);}
+  if(key==='po'){['bu','ri','ba'].forEach(o=>add(o,q*plan.food.po[2][0]/plan.food[o][2][0]));add('pk',q*plan.food.po[2][0]/plan.food.pk[2][0]);}
+  return res;
+}
+const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined&&text!==null&&text!=='')e.textContent=text;if(cls)e.className=cls;return e};
+const foodName=k=>k==='eg'?'Яйцо':plan.food[k][0];
+function readState(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function writeState(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+
+const progressKey='food-plan-progress-v1';
+let progress=readState(progressKey,{week:0,shopWeek:0,days:{},completed:{},training:{}});
+if(!progress||typeof progress!=='object')progress={};
+progress.week=Number.isInteger(progress.week)&&progress.week>=0&&progress.week<4?progress.week:0;
+progress.shopWeek=Number.isInteger(progress.shopWeek)&&progress.shopWeek>=0&&progress.shopWeek<4?progress.shopWeek:progress.week;
+progress.days=progress.days||{};progress.completed=progress.completed||{};progress.training=progress.training||{};
+const swapsKey='food-plan-swaps-v1';
+let savedSwaps=readState(swapsKey,{})||{};
+
+/* Calculator */
+const calcKey='food-week-one-calculator-v1';let calcItems=[];
+try{const saved=JSON.parse(localStorage.getItem(calcKey)||'[]');if(Array.isArray(saved))calcItems=saved.filter(x=>typeof x.name==='string'&&Array.isArray(x.values)&&x.values.length===4&&x.values.every(Number.isFinite)&&Number.isFinite(x.weight));}catch{}
+const libraryKey='food-week-one-own-products-v1';let ownProducts=[];
+try{const saved=JSON.parse(localStorage.getItem(libraryKey)||'[]');if(Array.isArray(saved))ownProducts=saved.filter(x=>typeof x.name==='string'&&Array.isArray(x.values)&&x.values.length===4&&x.values.every(Number.isFinite));}catch{}
+
+const productSelect=document.getElementById('calcProduct');
+function drawProducts(selected=''){
+  productSelect.replaceChildren();
+  const placeholder=node('option','Выберите продукт');placeholder.value='';placeholder.disabled=true;productSelect.append(placeholder);
+  const custom=node('option','+ Добавить свой продукт');custom.value='custom';productSelect.append(custom);
+  if(ownProducts.length){
+    const group=node('optgroup');group.label='Мои продукты';
+    ownProducts.forEach((item,i)=>{const option=node('option',item.name);option.value='own:'+i;group.append(option)});
+    productSelect.append(group);
+  }
+  const group=node('optgroup');group.label='Продукты из меню';
+  for(const key of Object.keys(plan.food)){const option=node('option',foodName(key));option.value=key;group.append(option);}
+  productSelect.append(group);productSelect.value=selected||'';
+}
+drawProducts();
+const calcMessage=document.getElementById('calcMessage');
+function showSelectedProduct(){const isCustom=productSelect.value==='custom';document.getElementById('customFields').hidden=!isCustom;document.getElementById('addOwn').setAttribute('aria-pressed',String(isCustom));calcMessage.textContent='';}
+productSelect.addEventListener('change',showSelectedProduct);
+document.getElementById('addOwn').addEventListener('click',()=>{productSelect.value='custom';showSelectedProduct();document.getElementById('customName').focus();});
+const saveCalc=()=>writeState(calcKey,calcItems);
+function drawCalc(){
+  const list=document.getElementById('calcItems');list.replaceChildren();
+  const clearBtn=document.getElementById('clearCalc');if(clearBtn)clearBtn.hidden=!calcItems.length;
+  if(!calcItems.length)list.append(node('p','Добавьте продукты, чтобы увидеть расчёт.','saved-note'));
+  calcItems.forEach((item,i)=>{
+    const row=node('div','','calc-item'),desc=node('span',item.name+' — '+number(item.weight)+' г'),remove=node('button','Удалить','text-btn');
+    remove.type='button';remove.setAttribute('aria-label','Удалить '+item.name);
+    remove.onclick=()=>{calcItems.splice(i,1);saveCalc();drawCalc()};
+    row.append(desc,remove);list.append(row);
+  });
+  const total=[0,0,0,0];for(const item of calcItems)item.values.forEach((v,i)=>total[i]+=v*item.weight/100);
+  document.getElementById('calcTotal').textContent=calcItems.length?'Всего в блюде: '+kcal(total):'';
+  const cooked=document.getElementById('cookedWeight').valueAsNumber,portion=document.getElementById('portionWeight').valueAsNumber;
+  const err=document.getElementById('portionError'),out=document.getElementById('portionTotal');err.textContent='';out.textContent='';
+  if(!Number.isNaN(cooked)||!Number.isNaN(portion)){
+    if(!Number.isFinite(cooked)||!Number.isFinite(portion)||cooked<=0||portion<=0||cooked>50000||portion>cooked){
+      err.textContent='Укажите вес блюда и порции. Порция не может превышать вес всего блюда.';
+    }else if(calcItems.length)out.textContent='В вашей порции: '+kcal(total.map(v=>v*portion/cooked));
+  }
+}
+document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{
+  const [key,raw]=button.dataset.preset.split(':');
+  calcItems.push({name:foodName(key),values:plan.food[key][2].slice(0,4),weight:Number(raw)});
+  saveCalc();drawCalc();calcMessage.textContent='Добавлено.';
+}));
+document.getElementById('calcForm').addEventListener('submit',event=>{
+  event.preventDefault();calcMessage.textContent='';
+  const weight=document.getElementById('calcWeight').valueAsNumber;
+  if(!Number.isFinite(weight)||weight<=0||weight>10000){calcMessage.textContent='Укажите вес от 1 до 10 000 г.';return;}
+  let name,values;
+  if(!productSelect.value){calcMessage.textContent='Выберите продукт или добавьте свой.';return;}
+  if(productSelect.value==='custom'){
+    name=document.getElementById('customName').value.trim();
+    const fields=['customK','customB','customF','customC'].map(id=>document.getElementById(id));
+    values=fields.map(x=>x.valueAsNumber);
+    if(!name||fields.some(x=>x.value.trim()===''||!x.validity.valid)||values.some(x=>!Number.isFinite(x))){calcMessage.textContent='Укажите название и все четыре значения с упаковки.';return;}
+    if(values[1]+values[2]+values[3]>100.5){calcMessage.textContent='Сумма Б, Ж и У превышает 100 г.';return;}
+    let index=ownProducts.findIndex(x=>x.name.toLocaleLowerCase('ru')===name.toLocaleLowerCase('ru'));
+    if(index<0){ownProducts.push({name,values});index=ownProducts.length-1;}else{ownProducts[index]={name,values};}
+    let savedLibrary=true;try{localStorage.setItem(libraryKey,JSON.stringify(ownProducts));}catch{savedLibrary=false;}
+    drawProducts('own:'+index);showSelectedProduct();
+    if(!savedLibrary)calcMessage.textContent='Продукт добавлен, но браузер не разрешил сохранить его в список.';
+  }else if(productSelect.value.startsWith('own:')){
+    const item=ownProducts[Number(productSelect.value.slice(4))];
+    if(!item){calcMessage.textContent='Выберите продукт ещё раз.';return;}
+    name=item.name;values=item.values;
+  }else{
+    name=foodName(productSelect.value);values=plan.food[productSelect.value][2].slice(0,4);
+  }
+  calcItems.push({name,values,weight});saveCalc();drawCalc();
+  document.getElementById('calcWeight').value='';
+  if(!calcMessage.textContent)calcMessage.textContent='Добавлено в блюдо.';
+});
+for(const id of ['cookedWeight','portionWeight'])document.getElementById(id).addEventListener('input',drawCalc);
+document.getElementById('clearCalc').addEventListener('click',()=>{
+  calcItems=[];saveCalc();
+  document.getElementById('cookedWeight').value='';
+  document.getElementById('portionWeight').value='';
+  calcMessage.textContent='';
+  drawCalc();
+});
+drawCalc();
+
+/* Header averages */
+const means=Array.from({length:5},(_,i)=>plan.weeks.flat().reduce((a,d)=>a+d.values[i],0)/28);
+document.getElementById('avgKcal').textContent=round(means[0])+' ккал / день';
+document.getElementById('avgMacros').textContent='Б '+number(means[1])+' г  ·  Ж '+number(means[2])+' г  ·  У '+number(means[3])+' г';
+
+/* Menu & Weeks */
+const container=document.getElementById('days');
+const servingControls=[];
+const weekNav=document.getElementById('weekNav'),shopWeekNav=document.getElementById('shopWeekNav');
+
+function setupWeeks(nav,selector,stateField,onSwitch){
+  for(let w=0;w<4;w++){
+    const selected=progress[stateField];
+    const button=node('button','Неделя '+(w+1),'week-btn');
+    button.type='button';
+    button.setAttribute('aria-pressed',String(w===selected));
+    button.onclick=()=>{
+      nav.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===w)));
+      document.querySelectorAll(selector).forEach((x,i)=>x.hidden=i!==w);
+      progress[stateField]=w;writeState(progressKey,progress);
+      if(onSwitch)onSwitch(w);
+    };
+    nav.append(button);
+  }
+}
+setupWeeks(weekNav,'.week-panel','week');
+
+for(const [weekIndex,week] of plan.weeks.entries()){
+  const weekPanel=node('div','','week-panel');weekPanel.hidden=weekIndex!==progress.week;
+  const currentDay=Number.isInteger(progress.days[weekIndex])&&progress.days[weekIndex]>=0&&progress.days[weekIndex]<7?progress.days[weekIndex]:0;
+  weekPanel.append(node('h2','Неделя '+(weekIndex+1),'print-only'));
+  const dayNav=node('div','','day-nav');dayNav.setAttribute('aria-label','Дни недели');weekPanel.append(dayNav);
+
+  for(const [index,day] of week.entries()){
+    const dayKey=weekIndex+':'+index;
+    const isDone=!!(progress.completed[dayKey]??false);
+    const isTrain=!!(progress.training[dayKey]??day.training);
+
+    const button=node('button','','day-button');button.type='button';
+    button.setAttribute('aria-label',names[index]);
+    button.setAttribute('aria-pressed',String(index===currentDay));
+    button.dataset.done=String(isDone);
+    button.dataset.train=String(isTrain);
+    const lbl=node('span',shortNames[index]);
+    const dots=node('span','','day-dots');
+    dots.append(node('span','','dot dot-done'),node('span','','dot dot-train'));
+    button.append(lbl,dots);
+    button.onclick=()=>{
+      dayNav.querySelectorAll('.day-button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===index)));
+      weekPanel.querySelectorAll('.day').forEach((x,i)=>x.classList.toggle('selected',i===index));
+      progress.days[weekIndex]=index;writeState(progressKey,progress);
+    };
+    dayNav.append(button);
+
+    const section=node('section','',index===currentDay?'day selected':'day');
+    section.append(node('div','Неделя '+(weekIndex+1),'print-only'));
+    const head=node('div','','day-head');
+    head.append(node('h2',names[index]));
+
+    const actions=node('div','','day-actions');
+    const coachTip=node('div','','coach-aside');
+    coachTip.hidden=!isTrain;
+    coachTip.append(
+      node('strong','Рекомендация тренера Эли: '),
+      document.createTextNode('сегодня день тренировки — перекус удобно съесть за 1–1,5 часа до занятия или сразу после.')
+    );
+
+    const doneBtn=node('button',isDone?'День пройден ✓':'Отметить день','day-toggle done');
+    doneBtn.type='button';doneBtn.setAttribute('aria-pressed',String(isDone));
+    doneBtn.onclick=()=>{
+      const next=doneBtn.getAttribute('aria-pressed')!=='true';
+      doneBtn.setAttribute('aria-pressed',String(next));
+      doneBtn.textContent=next?'День пройден ✓':'Отметить день';
+      button.dataset.done=String(next);
+      progress.completed[dayKey]=next;writeState(progressKey,progress);
+    };
+
+    const trainBtn=node('button','День тренировки','day-toggle train');
+    trainBtn.type='button';trainBtn.setAttribute('aria-pressed',String(isTrain));
+    trainBtn.onclick=()=>{
+      const next=trainBtn.getAttribute('aria-pressed')!=='true';
+      trainBtn.setAttribute('aria-pressed',String(next));
+      button.dataset.train=String(next);
+      coachTip.hidden=!next;
+      progress.training[dayKey]=next;writeState(progressKey,progress);
+    };
+
+    actions.append(doneBtn,trainBtn);
+    head.append(actions);
+    section.append(head);
+
+    /* Architectural Ledger Strip (recalculates live with active meal swaps) */
+    const ledger=node('div','','day-ledger');
+    const kcalWrap=node('div','','ledger-kcal');
+    const metrics=node('div','','ledger-metrics');
+    ledger.append(kcalWrap,metrics);
+    section.append(ledger,coachTip);
+
+    const mealSwapMap=day.meals.map(()=>({}));
+    const renderDayLedger=()=>{
+      const totals=day.values.slice();
+      let swappedCount=0;
+      day.meals.forEach((m,mi)=>{
+        for(const [origKey,choice] of Object.entries(mealSwapMap[mi])){
+          if(!choice)continue;
+          swappedCount++;
+          const origQ=m.items[origKey];
+          for(let idx=0;idx<5;idx++){
+            totals[idx]+=plan.food[choice.key][2][idx]*choice.weight/100 - plan.food[origKey][2][idx]*origQ/100;
+          }
+        }
+      });
+      kcalWrap.replaceChildren(document.createTextNode(round(totals[0])+' ккал'),node('small',swappedCount?'за день (с заменами)':'за день'));
+      metrics.replaceChildren();
+      for(const [mName,mVal] of [['Белки',totals[1]],['Жиры',totals[2]],['Углеводы',totals[3]],['Клетчатка',totals[4]]]){
+        const item=node('span',mName);
+        item.append(node('strong',number(mVal)+' г'));
+        metrics.append(item);
+      }
+    };
+
+    const mealsWrap=node('div','','meals-ledger');
+    for(const [i,meal] of day.meals.entries()){
+      const card=node('details','','meal');
+      const msum=node('summary');
+      const top=node('div','','meal-row-top');
+      const mealKcalEl=node('span',round(meal.values[0])+' ккал','meal-kcal-inline');
+      const mealTitleEl=node('h3',meal.name,'meal-title');
+      const mealMacrosEl=node('div','Б '+number(meal.values[1])+' г   ·   Ж '+number(meal.values[2])+' г   ·   У '+number(meal.values[3])+' г','meal-macros-line');
+      top.append(node('span',labels[i],'meal-slot'),mealKcalEl);
+      msum.append(top,mealTitleEl,mealMacrosEl);
+      card.append(msum);
+
+      const recipe=node('div','','recipe');
+      let portions=1;
+      const activeSwaps=mealSwapMap[i];
+      const mealSaveKey=dayKey+':'+i;
+      const storedMealSwaps=savedSwaps[mealSaveKey]||{};
+      for(const [origKey,targetKey] of Object.entries(storedMealSwaps)){
+        const origQ=meal.items[origKey];
+        if(origQ!==undefined){
+          const found=getSwapCandidates(meal,origKey,origQ).find(c=>c.key===targetKey);
+          if(found)activeSwaps[origKey]=found;
+        }
+      }
+      const ingBar=node('div','','ing-bar');
+      const servings=node('div','','servings');servings.setAttribute('aria-label','Количество порций');
+      ingBar.append(node('strong','Ингредиенты'),servings);
+      recipe.append(ingBar);
+
+      const ing=node('ul','','ingredient-list');recipe.append(ing);
+      const hasAnySwap=Object.entries(meal.items).some(([k,q])=>getSwapCandidates(meal,k,q).length>0);
+      recipe.append(node('p',hasAnySwap?'КБЖУ указано на 1 порцию. При необходимости нажмите «заменить» под нужным продуктом.':'КБЖУ указано на 1 порцию.','recipe-note'));
+
+      const cookHintEl=node('p','','swap-cook-hint');cookHintEl.hidden=true;
+      const renderMealSummary=()=>{
+        const vals=meal.values.slice();
+        const swappedLabels=[];
+        let needsGrainHint=false,needsFishHint=false;
+        for(const [origKey,choice] of Object.entries(activeSwaps)){
+          if(!choice)continue;
+          const origQ=meal.items[origKey];
+          for(let idx=0;idx<5;idx++){
+            vals[idx]+=plan.food[choice.key][2][idx]*choice.weight/100 - plan.food[origKey][2][idx]*origQ/100;
+          }
+          swappedLabels.push(foodName(choice.key));
+          if(['bu','ri','ba','pa'].includes(choice.key))needsGrainHint=true;
+          if(['fi','ma'].includes(choice.key))needsFishHint=true;
+        }
+        mealTitleEl.textContent=meal.name+(swappedLabels.length?' (замена: '+swappedLabels.join(', ')+')':'');
+        mealKcalEl.textContent=round(vals[0])+' ккал';
+        mealMacrosEl.textContent='Б '+number(vals[1])+' г   ·   Ж '+number(vals[2])+' г   ·   У '+number(vals[3])+' г';
+        const hints=[];
+        if(needsGrainHint)hints.push('При замене крупы или пасты ориентируйтесь на время варки с упаковки.');
+        if(needsFishHint)hints.push('Рыбу заранее разморозьте в холодильнике и готовьте до 63 °C.');
+        cookHintEl.textContent=hints.join(' ');
+        cookHintEl.hidden=!hints.length;
+        renderDayLedger();
+      };
+
+      const updateIngredients=()=>{
+        ing.replaceChildren(...Object.entries(meal.items).map(([key,q])=>{
+          const choice=activeSwaps[key];
+          const displayKey=choice?choice.key:key;
+          const baseWeight=choice?choice.weight:q;
+          const totalG=baseWeight*portions;
+          const li=node('li');
+          const main=node('div','','ing-main');
+          const nameSpan=node('span',foodName(displayKey),choice?'ing-name-swapped':'');
+          main.append(nameSpan);
+          const cands=getSwapCandidates(meal,key,q);
+          if(cands.length){
+            const wrap=node('div','','swap-select-wrap');
+            const sel=node('select','','swap-select');
+            sel.setAttribute('aria-label','Заменить '+foodName(key));
+            const baseOpt=node('option',choice?'Вернуть: '+foodName(key)+' ('+number(q*portions)+' г)':'заменить ('+cands.length+' вар.)');
+            baseOpt.value='';sel.append(baseOpt);
+            for(const c of cands){
+              const opt=node('option',foodName(c.key)+' — '+number(c.weight*portions)+' г');
+              opt.value=c.key;sel.append(opt);
+            }
+            sel.value=choice?choice.key:'';
+            sel.onchange=()=>{
+              const v=sel.value;
+              if(v){
+                activeSwaps[key]=cands.find(c=>c.key===v);
+                savedSwaps[mealSaveKey]=savedSwaps[mealSaveKey]||{};
+                savedSwaps[mealSaveKey][key]=v;
+              }else{
+                delete activeSwaps[key];
+                if(savedSwaps[mealSaveKey]){
+                  delete savedSwaps[mealSaveKey][key];
+                  if(!Object.keys(savedSwaps[mealSaveKey]).length)delete savedSwaps[mealSaveKey];
+                }
+              }
+              writeState(swapsKey,savedSwaps);
+              updateIngredients();
+            };
+            wrap.append(sel);main.append(wrap);
+          }
+          const wt=node('span',number(totalG)+' г','ing-weight');
+          if(displayKey==='eg'){
+            const pcs=Math.round(totalG/50);
+            if(pcs>=1&&Math.abs(totalG-pcs*50)<=5)wt.append(node('span',' ('+pcs+' шт.)','ing-pcs'));
+          }
+          li.append(main,wt);
+          return li;
+        }));
+        renderMealSummary();
+      };
+      const setPortions=count=>{
+        portions=count;
+        servings.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===count-1)));
+        updateIngredients();
+      };
+      for(const count of [1,2]){
+        const b=node('button',count===1?'1 порция':'2 порции');
+        b.type='button';b.setAttribute('aria-pressed',String(count===1));
+        b.onclick=()=>setPortions(count);servings.append(b);
+      }
+      servingControls.push({get:()=>portions,set:setPortions});
+
+      const how=node('p','','how-prose');
+      how.append(node('strong','Приготовление. '),document.createTextNode(meal.how));
+
+      updateIngredients();
+      recipe.append(how,cookHintEl);
+
+      if(meal.items.su){
+        const qSu=meal.items.su;
+        const dropsMin=Math.max(2,Math.round(qSu/5));
+        const dropsMax=Math.max(dropsMin+1,Math.round(qSu/2.5));
+        const stevia=node('div','','substitutions');
+        stevia.append(
+          node('strong','Если заменяете сахар'),
+          node('p','Вместо '+qSu+' г сахара используйте жидкий подсластитель Fit Parad со стевией (флакон 30 мл, 0 ккал — добавлен в покупки): достаточно '+dropsMin+'–'+dropsMax+' капель по вкусу (1–2 капли ≈ 1 ч. л. сахара). Капли легко вмешиваются в тесто, кашу или творог, растворять их не нужно. КБЖУ выше рассчитано с сахаром; со стевией блюдо легче на '+round(qSu*4)+' ккал и '+number(qSu)+' г углеводов.')
+        );
+        recipe.append(stevia);
+      }
+      card.append(recipe);mealsWrap.append(card);
+    }
+    section.append(mealsWrap);
+    weekPanel.append(section);
+  }
+  container.append(weekPanel);
+}
+
+/* Shopping */
+const storeKey='food-week-one-purchases-v1';let state=readState(storeKey,{})||{};
+const extrasKey='food-plan-extra-purchases-v1';let extras=readState(extrasKey,{})||{};
+const categoryOrder=['Овощи и фрукты','Молочное и яйца','Мясо, птица и рыба','Заморозка','Бакалея, хлеб и орехи'];
+const categories={ap:0,pe:0,bn:0,ca:0,cr:0,bt:0,pk:0,cu:0,to:0,on:0,tv:1,yo:1,ke:1,mi:1,eg:1,ch:2,tu:2,be:2,fi:2,ma:2,st:3,bl:3,ce:3,bc:3,cf:3};
+const productKeyById=Object.fromEntries(Object.entries(plan.food).map(([key,value])=>[value[1],key]));
+const categoryFor=item=>categoryOrder[categories[productKeyById[item.id]]??4];
+
+let shopFilter='all';
+let hideChecked=false;
+
+function updateShopProgress(){
+  const activeWeek=document.querySelectorAll('.shopping-week')[progress.shopWeek];
+  if(!activeWeek)return;
+  const targetRows=Array.from(activeWeek.querySelectorAll('.shop-entry')).filter(el=>shopFilter==='all'||el.dataset.kind===shopFilter);
+  const doneCount=targetRows.filter(el=>el.querySelector('input').checked).length;
+  const totalCount=targetRows.length;
+  const pct=totalCount?Math.round(doneCount*100/totalCount):0;
+  document.getElementById('shopProgressText').textContent='Отмечено '+doneCount+' из '+totalCount;
+  document.getElementById('shopProgressPct').textContent=pct+'%';
+  document.getElementById('shopBarFill').style.width=pct+'%';
+}
+
+let shopWeekTouched=false;
+
+function refreshShopFilter(){
+  document.querySelectorAll('.shop-entry').forEach(el=>{
+    const kindMatch=shopFilter==='all'||el.dataset.kind===shopFilter;
+    const checkMatch=!hideChecked||!el.querySelector('input').checked;
+    el.hidden=!(kindMatch&&checkMatch);
+  });
+  document.querySelectorAll('.shop-group').forEach(group=>{
+    const entries=Array.from(group.querySelectorAll('.shop-entry'));
+    const matching=entries.filter(el=>shopFilter==='all'||el.dataset.kind===shopFilter);
+    const allChecked=matching.length>0&&matching.every(el=>el.querySelector('input').checked);
+    const badge=group.querySelector('.shop-cat-done');
+    if(badge)badge.hidden=!allChecked;
+    group.hidden=!entries.some(el=>!el.hidden);
+  });
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===shopFilter)));
+  document.getElementById('toggleHideChecked').setAttribute('aria-pressed',String(hideChecked));
+  updateShopProgress();
+}
+
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{shopFilter=b.dataset.filter;refreshShopFilter()});
+document.getElementById('toggleHideChecked').onclick=()=>{hideChecked=!hideChecked;refreshShopFilter()};
+document.getElementById('resetWeekShop').onclick=()=>{
+  const w=progress.shopWeek;
+  if(!confirm('Сбросить все отметки покупок на '+(w+1)+'-й неделе?'))return;
+  const activeWeek=document.querySelectorAll('.shopping-week')[w];
+  activeWeek.querySelectorAll('.shop-entry').forEach(el=>{
+    const input=el.querySelector('input');input.checked=false;state[el.dataset.key]=false;
+  });
+  writeState(storeKey,state);
+  refreshShopFilter();
+};
+
+const purchaseContainer=document.getElementById('purchases');
+for(const [weekIndex,week] of plan.purchases.entries()){
+  const block=node('div','','shopping-week');block.hidden=weekIndex!==progress.shopWeek;
+  block.append(node('h2','Неделя '+(weekIndex+1),'print-only'));
+  for(const [phase,rows] of week.entries()){
+    block.append(node('h3',phase?'Докупка перед четвёртым днём':'Основная закупка к началу недели','buy-title'));
+    for(const category of categoryOrder){
+      const subset=rows.filter(item=>categoryFor(item)===category);
+      if(!subset.length)continue;
+      const group=node('section','','shop-group');
+      const gh4=node('h4',category);
+      const doneTag=node('span','· всё отмечено','shop-cat-done');doneTag.hidden=true;
+      gh4.append(doneTag);group.append(gh4);
+      const list=node('ul','','list');
+      for(const item of subset){
+        const li=node('li','','shop-entry'),label=node('label'),check=document.createElement('input');
+        check.type='checkbox';const key=weekIndex+':'+phase+':'+item.id;check.checked=!!state[key];
+        check.onchange=()=>{state[key]=check.checked;writeState(storeKey,state);refreshShopFilter()};
+        const text=node('span'),line=node('strong');
+        const inBuy=()=>item.buy>0||!!extras[key];
+        li.dataset.kind=inBuy()?'buy':'stock';li.dataset.key=key;li.dataset.name=item.name;li.dataset.original=String(item.buy);
+        const qtyText=()=>item.buy?item.packageDescription||(item.pack?number(item.buy/item.pack)+' уп.':'не менее '+number(item.buy/1000)+' кг'):extras[key]?(item.id===1012259?'докупить 1 фл. (30 мл)':'докупить не менее '+number(item.gross)+' г'):'взять из запаса';
+        line.textContent=item.name+' — '+qtyText();
+        const productKey=productKeyById[item.id];
+        const shopHints={
+          bl:'Нет в наличии? Замена 1:1 — клубника или вишня замороженная.',
+          ce:'Нет в наличии? Замена 1:1 — клубника или черника замороженная.',
+          st:'Нет в наличии? Замена 1:1 — вишня или черника замороженная.',
+          tu:'Нет в наличии? Замена 1:1 — филе курицы или нежирная говядина.',
+          be:'Нет в наличии? Замена 1:1 — филе курицы или индейки.',
+          ba:'Нет в наличии? Замена 1:1 — гречка или бурый рис.',
+          ri:'Нет в наличии? Замена 1:1 — гречка или перловка.',
+          bc:'Нет в наличии? Замена 1:1 — цветная или белокочанная капуста.',
+          cf:'Нет в наличии? Замена 1:1 — брокколи или тыква.',
+          pe:'Нет в наличии? Замена 1:1 — яблоко.'
+        };
+        text.append(line,node('span',item.product,'detail'));
+        if(item.detailNote)text.append(node('span',item.detailNote,'detail'));
+        if(shopHints[productKey])text.append(node('span',shopHints[productKey],'detail'));
+        if(item.usedFromStock)text.append(node('span',(item.buy?'Дополнительно понадобится из запаса около ':'Понадобится из запаса около ')+item.usedFromStock+' г. Если не хватает, докупите.','detail'));
+        if(item.needsFreeze&&item.buy&&['ch','tu','be','fi','ma'].includes(productKey))text.append(node('span','Разделить и заморозить часть на следующие дни','freeze-note'));
+        if([2100423,1174783,2146538].includes(item.id))text.append(node('span','Запас небольшой: проверьте фактический вес и остаток.','detail'));
+        label.append(check,text);
+
+        const controls=node('div','','shop-controls');
+        const link=node('a','Едоставка ↗','edostavka-link');
+        link.href='https://edostavka.by/product/'+item.id;link.target='_blank';link.rel='noopener noreferrer';
+        link.setAttribute('aria-label','Открыть в Едоставке: '+item.name);
+        controls.append(link);
+        if(!item.buy){
+          const add=node('button',extras[key]?'Убрать':'+ Докупить','shop-action');add.type='button';
+          add.onclick=()=>{
+            extras[key]=!extras[key];writeState(extrasKey,extras);
+            li.dataset.kind=inBuy()?'buy':'stock';line.textContent=item.name+' — '+qtyText();
+            add.textContent=extras[key]?'Убрать':'+ Докупить';
+            state[key]=false;check.checked=false;writeState(storeKey,state);refreshShopFilter();
+          };
+          controls.append(add);
+        }
+        li.append(label,controls);list.append(li);
+      }
+      group.append(list);block.append(group);
+    }
+  }
+  purchaseContainer.append(block);
+}
+setupWeeks(shopWeekNav,'.shopping-week','shopWeek',()=>{shopWeekTouched=true;refreshShopFilter()});
+refreshShopFilter();
+
+document.getElementById('copyShopping').addEventListener('click',async()=>{
+  const selected=document.querySelectorAll('.shopping-week')[progress.shopWeek];
+  const rows=Array.from(selected.querySelectorAll('.shop-entry')).filter(el=>el.dataset.kind==='buy'&&!el.querySelector('input').checked);
+  const text=rows.map(el=>el.querySelector('strong').textContent).join('\n');
+  const out=document.getElementById('copyStatus');
+  if(!text){out.textContent='Все нужные товары уже отмечены.';return}
+  const fallback=document.getElementById('copyFallback');
+  try{await navigator.clipboard.writeText(text);fallback.hidden=true;out.textContent='Список скопирован.'}
+  catch{fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();out.textContent='Скопируйте список из поля ниже.'}
+});
+
+document.querySelectorAll('.nav-button').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==button.dataset.panel);
+  if(button.dataset.panel==='shopping'&&!shopWeekTouched&&progress.shopWeek!==progress.week){
+    progress.shopWeek=progress.week;writeState(progressKey,progress);
+    shopWeekNav.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===progress.shopWeek)));
+    document.querySelectorAll('.shopping-week').forEach((x,i)=>x.hidden=i!==progress.shopWeek);
+    refreshShopFilter();
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+/* Wake Lock on Android Chrome while cooking */
+const wakeBtn=document.getElementById('wakeLockBtn');
+let wakeLock=null,wakeWanted=false;
+async function syncWake(){
+  if(!('wakeLock' in navigator))return;
+  if(wakeWanted&&document.visibilityState==='visible'){
+    try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{if(!wakeWanted)wakeBtn.setAttribute('aria-pressed','false')});}catch{}
+  }else if(!wakeWanted&&wakeLock){
+    try{await wakeLock.release();}catch{}wakeLock=null;
+  }
+}
+if('wakeLock' in navigator&&wakeBtn){
+  wakeBtn.hidden=false;
+  wakeBtn.addEventListener('click',async()=>{
+    wakeWanted=!wakeWanted;
+    wakeBtn.setAttribute('aria-pressed',String(wakeWanted));
+    wakeBtn.textContent=wakeWanted?'Экран не гаснет ✓':'Не гасить экран';
+    await syncWake();
+  });
+  document.addEventListener('visibilitychange',syncWake);
+}
+
+const scrollTopBtn=document.getElementById('scrollTopBtn');
+if(scrollTopBtn){
+  window.addEventListener('scroll',()=>{scrollTopBtn.hidden=window.scrollY<420},{passive:true});
+  scrollTopBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+}
+
+function printFridgeSheet(){
+  document.body.classList.add('print-fridge');
+  window.print();
+}
+let openBeforePrint=[],servingsBeforePrint=[];
+window.addEventListener('beforeprint',()=>{
+  if(document.body.classList.contains('print-fridge'))return;
+  openBeforePrint=[...document.querySelectorAll('.meal')].map(d=>d.open);
+  servingsBeforePrint=servingControls.map(x=>x.get());
+  servingControls.forEach(x=>x.set(1));
+  document.querySelectorAll('.meal').forEach(d=>d.open=true);
+});
+window.addEventListener('afterprint',()=>{
+  if(document.body.classList.contains('print-fridge')){
+    document.body.classList.remove('print-fridge');
+    return;
+  }
+  document.querySelectorAll('.meal').forEach((d,i)=>d.open=!!openBeforePrint[i]);
+  servingsBeforePrint.forEach((v,i)=>servingControls[i]?.set(v||1));
+});
+if((location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&'serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body></html>
